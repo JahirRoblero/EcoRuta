@@ -10,7 +10,7 @@
 
 .modal {
   background-color: white;
-  border-radius: 10px;
+  border-radius: 12px;
   border-top: 4px solid #b38e5d;
   padding: 24px 28px;
   width: min(420px, 90vw);
@@ -36,8 +36,8 @@
 
 .botonCancelar,
 .botonConfirmar {
-  padding: 8px 18px;
-  border-radius: 6px;
+  padding: 9px 18px;
+  border-radius: 8px;
   font-family: inherit;
   font-weight: 600;
   cursor: pointer;

@@ -72,21 +72,141 @@
   border-left-color: #b38e5d;
 }
 
+.panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Solo se usan en celular. */
+.hamburguesa,
+.fondo {
+  display: none;
+}
+
+.pie {
+  padding: 16px 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Mismo estilo que los botones secundarios del contenido (por ejemplo "Actualizar"). */
 .salir {
-  margin: 16px 20px 0;
-  padding: 12px;
-  background-color: transparent;
-  color: white;
-  border: 1px solid #b38e5d;
-  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  background-color: white;
+  color: #9d2449;
+  border: 1px solid white;
+  border-radius: 8px;
   cursor: pointer;
   font-family: "Montserrat", sans-serif;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   transition: background-color 0.2s ease;
 }
 
 .salir:hover {
-  background-color: #b38e5d;
-  color: #9d2449;
+  background-color: #f7e9ee;
+}
+
+.salir:focus-visible,
+.hamburguesa:focus-visible {
+  outline: 2px solid #b38e5d;
+  outline-offset: 2px;
+}
+
+.opcion:focus-visible {
+  outline: 2px solid #b38e5d;
+  outline-offset: -2px;
+}
+
+/* En celular queda una barra superior y el menu se abre con el boton de hamburguesa. */
+@media (max-width: 768px) {
+  .barra {
+    position: sticky;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    border-right: none;
+    border-bottom: 3px solid #b38e5d;
+  }
+
+  .encabezado {
+    padding: 10px 14px;
+    border-bottom: none;
+  }
+
+  .logo {
+    width: 36px;
+  }
+
+  .encabezado h2 {
+    font-size: 1rem;
+  }
+
+  .encabezado p {
+    font-size: 0.6rem;
+  }
+
+  .hamburguesa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    padding: 0;
+    background-color: transparent;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  /* Capa oscura detras del menu abierto; al tocarla se cierra. */
+  .fondo {
+    display: block;
+    position: absolute;
+    top: calc(100% + 3px);
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.45);
+  }
+
+  .panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 3px);
+    left: 0;
+    width: 100%;
+    max-height: calc(100vh - 70px);
+    background-color: #9d2449;
+    border-bottom: 3px solid #b38e5d;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  .panelAbierto {
+    display: flex;
+  }
+
+  .menu {
+    flex: none;
+    padding: 6px 0 10px;
+  }
+
+  .opcion {
+    padding: 13px 20px;
+    font-size: 0.85rem;
+  }
+
+  .pie {
+    padding: 14px 16px 16px;
+  }
 }

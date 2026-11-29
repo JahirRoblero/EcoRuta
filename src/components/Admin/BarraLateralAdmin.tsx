@@ -1,5 +1,7 @@
+import { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router";
 import { useAuth } from "../../context/AuthContext";
+import Icono from "../../pages/Admin/IconosInicio";
 import logoOaxaca from "../../assets/img/logoOaxacaOficial.png";
 import styles from "./BarraLateralAdmin.module.css";
 
@@ -15,6 +17,20 @@ const OPCIONES = [
 export default function BarraLateralAdmin() {
   const { cerrarSesion } = useAuth();
   const navegar = useNavigate();
+  // En celular el menú empieza oculto y se abre con el botón de hamburguesa.
+  const [menuAbierto, setMenuAbierto] = useState(false);
+  const cerrarMenu = () => setMenuAbierto(false);
+
+  useEffect(() => {
+    if (!menuAbierto) return;
+
+    const alPresionarTecla = (evento: KeyboardEvent) => {
+      if (evento.key === "Escape") setMenuAbierto(false);
+    };
+
+    window.addEventListener("keydown", alPresionarTecla);
+    return () => window.removeEventListener("keydown", alPresionarTecla);
+  }, [menuAbierto]);
 
   const salir = () => {
     cerrarSesion();
@@ -29,26 +45,49 @@ export default function BarraLateralAdmin() {
           <h2>Ecorruta</h2>
           <p>Panel de administrador</p>
         </div>
+        <button
+          type="button"
+          className={styles.hamburguesa}
+          onClick={() => setMenuAbierto((abierto) => !abierto)}
+          aria-expanded={menuAbierto}
+          aria-controls="menu-admin"
+          aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
+        >
+          <Icono nombre={menuAbierto ? "cerrar" : "menu"} tamano={26} />
+        </button>
       </div>
 
-      <nav className={styles.menu}>
-        {OPCIONES.map((opcion) => (
-          <NavLink
-            key={opcion.ruta}
-            to={opcion.ruta}
-            end={opcion.exacto}
-            className={({ isActive }) =>
-              `${styles.opcion} ${isActive ? styles.activo : ""}`
-            }
-          >
-            {opcion.etiqueta}
-          </NavLink>
-        ))}
-      </nav>
+      {menuAbierto && (
+        <div className={styles.fondo} onClick={cerrarMenu} aria-hidden="true" />
+      )}
 
-      <button type="button" className={styles.salir} onClick={salir}>
-        Cerrar sesión
-      </button>
+      <div
+        id="menu-admin"
+        className={`${styles.panel} ${menuAbierto ? styles.panelAbierto : ""}`}
+      >
+        <nav className={styles.menu}>
+          {OPCIONES.map((opcion) => (
+            <NavLink
+              key={opcion.ruta}
+              to={opcion.ruta}
+              end={opcion.exacto}
+              onClick={cerrarMenu}
+              className={({ isActive }) =>
+                `${styles.opcion} ${isActive ? styles.activo : ""}`
+              }
+            >
+              {opcion.etiqueta}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className={styles.pie}>
+          <button type="button" className={styles.salir} onClick={salir}>
+            <Icono nombre="salir" tamano={18} />
+            Cerrar sesión
+          </button>
+        </div>
+      </div>
     </aside>
   );
 }

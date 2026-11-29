@@ -22,13 +22,13 @@
 .botonPrimario {
   background-color: #9d2449;
   color: white;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 6px;
+  border: 1px solid #9d2449;
+  padding: 9px 16px;
+  border-radius: 8px;
   cursor: pointer;
   font-family: "Montserrat", sans-serif;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   transition: background-color 0.2s ease;
 }
 
@@ -37,7 +37,7 @@
 }
 
 .botonPrimario:disabled {
-  background-color: #c7a4ad;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
@@ -50,12 +50,13 @@
 
 .buscador {
   flex: 1;
-  min-width: 240px;
+  min-width: 220px;
   padding: 10px 14px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+  border: 1px solid #ddd5d8;
+  border-radius: 8px;
+  background: white;
   font-family: "Montserrat", sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 .buscador:focus {
@@ -65,11 +66,11 @@
 
 .filtro {
   padding: 10px 14px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-family: "Montserrat", sans-serif;
-  font-size: 0.9rem;
+  border: 1px solid #ddd5d8;
+  border-radius: 8px;
   background: white;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.88rem;
   cursor: pointer;
 }
 
@@ -91,8 +92,8 @@
 
 .contenedorTabla {
   background: white;
-  border-radius: 10px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e8e2e4;
+  border-radius: 12px;
   overflow-x: auto;
 }
 
@@ -104,29 +105,29 @@
 }
 
 .tabla thead {
-  background-color: #f8f3f5;
-  border-bottom: 2px solid #b38e5d;
+  background-color: #faf6f7;
+  border-bottom: 1px solid #e8e2e4;
 }
 
 .tabla th {
   text-align: left;
-  padding: 14px 16px;
+  padding: 14px 12px;
   color: #9d2449;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.4px;
   white-space: nowrap;
 }
 
 .tabla td {
-  padding: 14px 16px;
-  border-bottom: 1px solid #f0f0f0;
+  padding: 14px 12px;
+  border-bottom: 1px solid #f0ecee;
   vertical-align: middle;
 }
 
 .tabla tbody tr:hover {
-  background-color: #fafafa;
+  background-color: #fcf8f9;
 }
 
 .nombreCelda {
@@ -137,7 +138,7 @@
 
 .descripcionCelda {
   color: #666;
-  max-width: 300px;
+  max-width: 200px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -145,22 +146,21 @@
 
 .badge {
   display: inline-block;
-  padding: 4px 10px;
-  border-radius: 12px;
-  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
+  white-space: nowrap;
 }
 
 .badgeActivo {
-  background-color: #d4edda;
-  color: #1e7e34;
+  background-color: #e6f4ea;
+  color: #1e7a3c;
 }
 
 .badgeInactivo {
-  background-color: #f8d7da;
-  color: #721c24;
+  background-color: #f1f1f1;
+  color: #777;
 }
 
 .acciones {
@@ -170,21 +170,20 @@
 }
 
 .botonSecundario {
-  background: transparent;
-  color: #9d2449;
+  background: white;
   border: 1px solid #9d2449;
-  padding: 6px 12px;
-  border-radius: 4px;
-  cursor: pointer;
+  color: #9d2449;
+  padding: 6px 14px;
+  border-radius: 8px;
   font-family: "Montserrat", sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  transition: all 0.2s ease;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 .botonSecundario:hover:not(:disabled) {
-  background-color: #9d2449;
-  color: white;
+  background-color: #f7e9ee;
 }
 
 .botonSecundario:disabled {
@@ -193,24 +192,27 @@
 }
 
 .botonPeligro {
-  background: transparent;
-  color: #c0392b;
+  background: white;
   border: 1px solid #c0392b;
-  padding: 6px 12px;
-  border-radius: 4px;
-  cursor: pointer;
+  color: #c0392b;
+  padding: 6px 14px;
+  border-radius: 8px;
   font-family: "Montserrat", sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  transition: all 0.2s ease;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 .botonPeligro:hover:not(:disabled) {
-  background-color: #c0392b;
-  color: white;
+  background-color: #fdecea;
 }
 
 .botonPeligro:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+.tabla tbody tr:last-child td {
+  border-bottom: none;
 }

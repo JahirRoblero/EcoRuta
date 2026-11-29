@@ -10,7 +10,7 @@
 
 .modal {
   background-color: white;
-  border-radius: 10px;
+  border-radius: 12px;
   border-top: 4px solid #b38e5d;
   padding: 24px 28px;
   width: min(560px, 92vw);
@@ -43,7 +43,7 @@
 .campo {
   padding: 9px 12px;
   border: 1px solid #ddd;
-  border-radius: 6px;
+  border-radius: 8px;
   font-family: inherit;
   font-size: 0.9rem;
   resize: vertical;
@@ -64,7 +64,7 @@
   max-height: 200px;
   overflow-y: auto;
   border: 1px solid #ddd;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 4px 0;
 }
 
@@ -107,7 +107,7 @@
   color: #c0392b;
   background-color: #fdecea;
   border-left: 4px solid #c0392b;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.88rem;
 }
 
@@ -121,7 +121,7 @@
 .botonCancelar,
 .botonGuardar {
   padding: 8px 18px;
-  border-radius: 6px;
+  border-radius: 8px;
   font-family: inherit;
   font-weight: 600;
   cursor: pointer;
