@@ -4,7 +4,7 @@ import logoOaxaca from "../../assets/img/logoOaxacaOficial.png";
 import styles from "./BarraLateralAdmin.module.css";
 
 const OPCIONES = [
-  { ruta: "/admin", etiqueta: "Dashboard", exacto: true },
+  { ruta: "/admin", etiqueta: "Inicio", exacto: true },
   { ruta: "/admin/usuarios", etiqueta: "Usuarios" },
   { ruta: "/admin/operadores", etiqueta: "Operadores" },
   { ruta: "/admin/rutas", etiqueta: "Rutas" },

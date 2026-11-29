@@ -1,64 +1,237 @@
+.pagina {
+  max-width: 1120px;
+  font-family: "Montserrat", sans-serif;
+}
+
 .encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
   margin-bottom: 24px;
 }
 
 .encabezado h1 {
   margin: 0;
   color: #9d2449;
-  font-family: "Montserrat", sans-serif;
 }
 
 .encabezado p {
   margin: 4px 0 0;
   color: #666;
-  font-family: "Montserrat", sans-serif;
+}
+
+.botonActualizar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid #9d2449;
+  border-radius: 8px;
+  background: white;
+  color: #9d2449;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botonActualizar:hover:not(:disabled) {
+  background-color: #f7e9ee;
+}
+
+.botonActualizar:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 .tarjetas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  margin-bottom: 32px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
 }
 
 .tarjeta {
-  background-color: white;
-  border-radius: 10px;
-  padding: 20px 24px;
-  border-top: 4px solid #b38e5d;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
+  padding: 18px 20px;
+  border: 1px solid #e8e2e4;
+  border-radius: 12px;
+  background-color: white;
 }
 
-.etiqueta {
-  font-family: "Montserrat", sans-serif;
-  font-size: 0.8rem;
-  color: #666;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  font-weight: 600;
+.icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background-color: #f7e9ee;
+  color: #9d2449;
 }
 
 .valor {
-  font-size: 2.2rem;
+  font-size: 2.1rem;
   font-weight: 700;
+  line-height: 1.1;
   color: #9d2449;
-  font-family: "Montserrat", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.etiqueta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
 }
 
 .detalle {
-  font-family: "Montserrat", sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: #888;
 }
 
+.paneles {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.panel {
+  padding: 20px 24px;
+  border: 1px solid #e8e2e4;
+  border-radius: 12px;
+  background-color: white;
+}
+
+.panelTitulo {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+  color: #9d2449;
+}
+
+.grafica {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.dona {
+  flex-shrink: 0;
+  width: 170px;
+  height: 170px;
+}
+
+.donaTotal {
+  font-size: 22px;
+  font-weight: 700;
+  fill: #9d2449;
+}
+
+.donaTexto {
+  font-size: 10px;
+  fill: #777;
+}
+
+.leyenda {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filaLeyenda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f0ecee;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.filaLeyenda:last-child {
+  border-bottom: none;
+}
+
+.filaLeyenda strong {
+  color: #333;
+  font-variant-numeric: tabular-nums;
+}
+
+.nombreLeyenda {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.punto {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.accesos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.acceso {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid #e3cfd6;
+  border-radius: 10px;
+  color: #9d2449;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.acceso:hover {
+  border-color: #9d2449;
+  background-color: #f7e9ee;
+}
+
+.acceso:focus-visible,
+.botonActualizar:focus-visible {
+  outline: 2px solid #b38e5d;
+  outline-offset: 2px;
+}
+
+.franja {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 20px;
+  border: 1px solid #e8e2e4;
+  border-radius: 12px;
+  background-color: white;
+  font-size: 0.92rem;
+  color: #444;
+}
+
+.franja svg {
+  flex-shrink: 0;
+  color: #9d2449;
+}
+
 .estado {
-  color: #666;
-  font-family: "Montserrat", sans-serif;
   padding: 24px;
   text-align: center;
+  color: #666;
 }
 
 .errorCaja {
@@ -66,20 +239,20 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  color: #c0392b;
-  background-color: #fdecea;
+  margin-bottom: 16px;
   padding: 12px 16px;
-  border-radius: 6px;
   border-left: 4px solid #c0392b;
-  font-family: "Montserrat", sans-serif;
+  border-radius: 6px;
+  background-color: #fdecea;
+  color: #c0392b;
 }
 
 .botonReintentar {
-  background: white;
-  border: 1px solid #c0392b;
-  color: #c0392b;
   padding: 6px 14px;
+  border: 1px solid #c0392b;
   border-radius: 6px;
+  background: white;
+  color: #c0392b;
   font-family: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -89,63 +262,28 @@
   background-color: #fdecea;
 }
 
-.panel {
-  background-color: white;
-  border-radius: 10px;
-  padding: 20px 24px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  max-width: 720px;
+@media (max-width: 1100px) {
+  .tarjetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .paneles {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-.panelTitulo {
-  margin: 0 0 16px;
-  color: #9d2449;
-  font-family: "Montserrat", sans-serif;
-  font-size: 1.05rem;
-}
+@media (max-width: 480px) {
+  .tarjetas {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-.fila {
-  display: grid;
-  grid-template-columns: 110px 1fr 48px;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-  font-family: "Montserrat", sans-serif;
-  font-size: 0.88rem;
-  color: #444;
-}
+  .grafica {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
 
-.barraFondo {
-  height: 12px;
-  background-color: #f0ecee;
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.barra {
-  height: 100%;
-  border-radius: 6px;
-  min-width: 2px;
-}
-
-.cantidad {
-  text-align: right;
-  font-weight: 700;
-  color: #333;
-}
-
-.barraPendiente {
-  background-color: #b38e5d;
-}
-
-.barraProceso {
-  background-color: #d4a017;
-}
-
-.barraAtendido {
-  background-color: #2e7d32;
-}
-
-.barraRechazado {
-  background-color: #c0392b;
+  .dona {
+    align-self: center;
+  }
 }
