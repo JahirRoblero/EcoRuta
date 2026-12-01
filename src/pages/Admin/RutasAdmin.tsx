@@ -283,7 +283,7 @@ export default function RutasAdmin() {
                 <th>Distancia</th>
                 <th>Colonias</th>
                 <th>Estado</th>
-                <th>Creada</th>
+                <th>Fecha</th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -309,34 +309,42 @@ export default function RutasAdmin() {
                       {ruta.activo ? "Activa" : "Inactiva"}
                     </span>
                   </td>
-                  <td>{formatearFecha(ruta.fechaCreacion)}</td>
-                  <td className={styles.acciones}>
-                    <button
-                      type="button"
-                      className={styles.botonSecundario}
-                      onClick={() => abrirEditar(ruta)}
-                      disabled={
-                        procesando === ruta.nombre || abriendo !== null
-                      }
-                    >
-                      {abriendo === ruta.nombre ? "Abriendo..." : "Editar"}
-                    </button>
-                    <button
-                      type="button"
-                      className={styles.botonSecundario}
-                      onClick={() => cambiarEstado(ruta)}
-                      disabled={procesando === ruta.nombre}
-                    >
-                      {ruta.activo ? "Desactivar" : "Activar"}
-                    </button>
-                    <button
-                      type="button"
-                      className={styles.botonPeligro}
-                      onClick={() => setRutaAEliminar(ruta)}
-                      disabled={procesando === ruta.nombre}
-                    >
-                      Eliminar
-                    </button>
+                  <td className={styles.fechaCelda}>
+                    {formatearFecha(ruta.fechaCreacion)}
+                  </td>
+                  <td>
+                    <div className={styles.grupoAcciones}>
+                      <button
+                        type="button"
+                        className={styles.botonEditar}
+                        onClick={() => abrirEditar(ruta)}
+                        disabled={
+                          procesando === ruta.nombre || abriendo !== null
+                        }
+                      >
+                        {abriendo === ruta.nombre ? "Abriendo..." : "Editar"}
+                      </button>
+                      <button
+                        type="button"
+                        className={
+                          ruta.activo
+                            ? styles.botonDesactivar
+                            : styles.botonActivar
+                        }
+                        onClick={() => cambiarEstado(ruta)}
+                        disabled={procesando === ruta.nombre}
+                      >
+                        {ruta.activo ? "Desactivar" : "Activar"}
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.botonPeligro}
+                        onClick={() => setRutaAEliminar(ruta)}
+                        disabled={procesando === ruta.nombre}
+                      >
+                        Eliminar
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
