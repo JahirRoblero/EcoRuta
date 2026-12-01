@@ -2,15 +2,15 @@
   display: flex;
   flex-direction: column;
   gap: 28px;
+  font-family: "Montserrat", sans-serif;
 }
 
 .encabezado {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  font-family: "Montserrat", sans-serif;
 }
 
 .encabezado h1 {
@@ -31,23 +31,25 @@
 
 .seccion h2 {
   margin: 0;
-  font-family: "Montserrat", sans-serif;
-  font-size: 1.15rem;
-  color: #333;
+  font-size: 1.05rem;
+  color: #9d2449;
 }
 
 .selector {
-  padding: 9px 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  padding: 10px 14px;
+  border: 1px solid #ddd5d8;
+  border-radius: 8px;
+  background: white;
   font-family: inherit;
+  font-size: 0.88rem;
 }
 
 .botonPrincipal,
 .botonSecundario {
-  padding: 8px 16px;
-  border-radius: 6px;
+  padding: 9px 16px;
+  border-radius: 8px;
   font-family: inherit;
+  font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -69,7 +71,7 @@
 }
 
 .botonSecundario:hover {
-  background-color: #f6e8ec;
+  background-color: #f7e9ee;
 }
 
 .botonPrincipal:disabled,
@@ -79,9 +81,9 @@
 }
 
 .etiqueta {
-  padding: 3px 10px;
-  border-radius: 12px;
-  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -154,7 +156,7 @@
 
 .modal {
   background-color: white;
-  border-radius: 10px;
+  border-radius: 12px;
   border-top: 4px solid #b38e5d;
   padding: 24px 28px;
   width: min(520px, 100%);
@@ -199,8 +201,8 @@
 
 .campo input {
   padding: 9px 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  border: 1px solid #ddd5d8;
+  border-radius: 8px;
   font-family: inherit;
   font-size: 0.95rem;
   width: 100%;
