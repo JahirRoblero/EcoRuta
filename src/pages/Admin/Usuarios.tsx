@@ -224,6 +224,8 @@ export default function Usuarios() {
         cargando={cargando}
         placeholderBusqueda="Buscar por nombre, correo o colonia..."
         mensajeVacio="No hay usuarios con estos filtros"
+        porPagina={10}
+        reiniciarPaginaCon={`${filtroRol}|${filtroEstado}`}
         filtros={
           <>
             <select

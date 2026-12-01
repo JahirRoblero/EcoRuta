@@ -16,11 +16,12 @@ interface Estadisticas {
   incidenciasAbiertas: number;
 }
 
-interface Tarjeta {
+interface Dato {
   etiqueta: string;
   valor: number;
-  icono: NombreIcono;
-  detalle?: string;
+  sufijo?: string;
+  detalle: string;
+  tono?: "alerta" | "ok";
 }
 
 const ESTADOS_REPORTE = [
@@ -61,6 +62,76 @@ function fechaDeHoy(): string {
     month: "long",
   });
   return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
+function saludo(): string {
+  const hora = new Date().getHours();
+  if (hora < 12) return "Buenos días";
+  if (hora < 19) return "Buenas tardes";
+  return "Buenas noches";
+}
+
+function textoHoy(datos: Estadisticas): string {
+  const programados = `${datos.recorridosHoy} ${datos.recorridosHoy === 1 ? "programado" : "programados"}`;
+  return `${programados} · ${datos.recorridosEnCurso} en curso`;
+}
+
+function construirDatos(datos: Estadisticas): Dato[] {
+  const ciudadanos = datos.usuariosPorRol.CIUDADANO ?? 0;
+  const administradores = datos.usuariosPorRol.ADMINISTRADOR ?? 0;
+  const conductores = datos.usuariosPorRol.CONDUCTOR ?? 0;
+  const hayIncidencias = datos.incidenciasAbiertas > 0;
+
+  return [
+    {
+      etiqueta: "Usuarios activos",
+      valor: datos.usuariosActivos,
+      detalle: `${ciudadanos} ${ciudadanos === 1 ? "ciudadano" : "ciudadanos"} · ${administradores} admin.`,
+    },
+    {
+      etiqueta: "Conductores activos",
+      valor: conductores,
+      detalle:
+        datos.recorridosEnCurso > 0
+          ? `${datos.recorridosEnCurso} en recorrido ahora`
+          : "Ninguno en recorrido ahora",
+    },
+    {
+      etiqueta: "Rutas activas",
+      valor: datos.rutasActivas,
+      sufijo: `/ ${datos.rutasTotales}`,
+      detalle: "activas de las registradas",
+    },
+    {
+      etiqueta: "Incidencias abiertas",
+      valor: datos.incidenciasAbiertas,
+      tono: hayIncidencias ? "alerta" : "ok",
+      detalle: hayIncidencias ? "Requieren atención" : "Todo al día",
+    },
+  ];
+}
+
+function GrecaInicio() {
+  return (
+    <svg className={styles.greca} width="100%" height="14" aria-hidden="true">
+      <defs>
+        <pattern
+          id="greca-inicio"
+          width="20"
+          height="14"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M0 11H4V7H8V3H12V7H16V11H20"
+            fill="none"
+            stroke="#b38e5d"
+            strokeWidth="2"
+          />
+        </pattern>
+      </defs>
+      <rect width="100%" height="14" fill="url(#greca-inicio)" />
+    </svg>
+  );
 }
 
 function GraficaReportes({ conteos }: { conteos: Record<string, number> }) {
@@ -168,48 +239,36 @@ export default function Dashboard() {
     setRecarga((n) => n + 1);
   };
 
-  const tarjetas: Tarjeta[] = datos
-    ? [
-        {
-          etiqueta: "Usuarios activos",
-          valor: datos.usuariosActivos,
-          icono: "usuarios",
-        },
-        {
-          etiqueta: "Conductores activos",
-          valor: datos.usuariosPorRol.CONDUCTOR ?? 0,
-          icono: "volante",
-        },
-        {
-          etiqueta: "Rutas activas",
-          valor: datos.rutasActivas,
-          icono: "ruta",
-          detalle: `de ${datos.rutasTotales} registradas`,
-        },
-        {
-          etiqueta: "Incidencias abiertas",
-          valor: datos.incidenciasAbiertas,
-          icono: "alerta",
-        },
-      ]
-    : [];
+  const fila: Dato[] = datos ? construirDatos(datos) : [];
 
   return (
     <div className={styles.pagina}>
-      <header className={styles.encabezado}>
-        <div>
-          <h1>Inicio</h1>
-          <p>{fechaDeHoy()}</p>
+      <header className={styles.hero}>
+        <div className={styles.heroContenido}>
+          <div>
+            <h1>{saludo()}, administrador</h1>
+            <p>{fechaDeHoy()} · Panel de administración</p>
+          </div>
+
+          <div className={styles.heroLado}>
+            {datos && (
+              <div className={styles.hoy}>
+                <span className={styles.hoyEtiqueta}>Hoy</span>
+                <strong>{textoHoy(datos)}</strong>
+              </div>
+            )}
+            <button
+              type="button"
+              className={styles.botonActualizar}
+              onClick={actualizar}
+              disabled={cargando}
+            >
+              <Icono nombre="actualizar" tamano={17} />
+              {cargando ? "Actualizando..." : "Actualizar"}
+            </button>
+          </div>
         </div>
-        <button
-          type="button"
-          className={styles.botonActualizar}
-          onClick={actualizar}
-          disabled={cargando}
-        >
-          <Icono nombre="actualizar" tamano={17} />
-          {cargando ? "Actualizando..." : "Actualizar"}
-        </button>
+        <GrecaInicio />
       </header>
 
       {cargando && !datos && (
@@ -231,17 +290,26 @@ export default function Dashboard() {
 
       {datos && (
         <>
-          <section className={styles.tarjetas}>
-            {tarjetas.map((tarjeta) => (
-              <article key={tarjeta.etiqueta} className={styles.tarjeta}>
-                <span className={styles.icono}>
-                  <Icono nombre={tarjeta.icono} tamano={22} />
+          <section className={styles.datos} aria-label="Resumen del sistema">
+            {fila.map((dato) => (
+              <article
+                key={dato.etiqueta}
+                className={`${styles.dato} ${
+                  dato.tono === "alerta"
+                    ? styles.tonoAlerta
+                    : dato.tono === "ok"
+                      ? styles.tonoOk
+                      : ""
+                }`}
+              >
+                <span className={styles.datoValor}>
+                  {dato.valor}
+                  {dato.sufijo && (
+                    <span className={styles.datoSufijo}>{dato.sufijo}</span>
+                  )}
                 </span>
-                <span className={styles.valor}>{tarjeta.valor}</span>
-                <span className={styles.etiqueta}>{tarjeta.etiqueta}</span>
-                {tarjeta.detalle && (
-                  <span className={styles.detalle}>{tarjeta.detalle}</span>
-                )}
+                <span className={styles.datoEtiqueta}>{dato.etiqueta}</span>
+                <span className={styles.datoDetalle}>{dato.detalle}</span>
               </article>
             ))}
           </section>
@@ -268,19 +336,6 @@ export default function Dashboard() {
               </nav>
             </section>
           </div>
-
-          <p className={styles.franja}>
-            <Icono nombre="camion" tamano={20} />
-            <span>
-              <strong>Hoy:</strong> {datos.recorridosHoy}{" "}
-              {datos.recorridosHoy === 1
-                ? "recorrido programado"
-                : "recorridos programados"}
-              . {datos.recorridosEnCurso}{" "}
-              {datos.recorridosEnCurso === 1 ? "recorrido" : "recorridos"} en
-              curso.
-            </span>
-          </p>
         </>
       )}
     </div>

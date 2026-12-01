@@ -163,16 +163,21 @@
   color: #777;
 }
 
-.acciones {
+.fechaCelda {
+  white-space: nowrap;
+  color: #444;
+}
+
+.grupoAcciones {
   display: flex;
   gap: 6px;
   white-space: nowrap;
 }
 
-.botonSecundario {
-  background: white;
-  border: 1px solid #9d2449;
-  color: #9d2449;
+.botonEditar,
+.botonDesactivar,
+.botonActivar,
+.botonPeligro {
   padding: 6px 14px;
   border-radius: 8px;
   font-family: "Montserrat", sans-serif;
@@ -182,35 +187,55 @@
   transition: background-color 0.2s ease;
 }
 
-.botonSecundario:hover:not(:disabled) {
-  background-color: #f7e9ee;
+.botonEditar:disabled,
+.botonDesactivar:disabled,
+.botonActivar:disabled,
+.botonPeligro:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
-.botonSecundario:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
+.botonEditar {
+  background-color: #9d2449;
+  border: 1px solid #9d2449;
+  color: white;
+}
+
+.botonEditar:hover:not(:disabled) {
+  background-color: #7e1d3a;
+  border-color: #7e1d3a;
+}
+
+.botonDesactivar {
+  background-color: #f3e9d8;
+  border: 1px solid #b38e5d;
+  color: #6b4e1f;
+}
+
+.botonDesactivar:hover:not(:disabled) {
+  background-color: #e8d7b8;
+}
+
+.botonActivar {
+  background-color: #1e7a3c;
+  border: 1px solid #1e7a3c;
+  color: white;
+}
+
+.botonActivar:hover:not(:disabled) {
+  background-color: #17602f;
+  border-color: #17602f;
 }
 
 .botonPeligro {
-  background: white;
+  background-color: #c0392b;
   border: 1px solid #c0392b;
-  color: #c0392b;
-  padding: 6px 14px;
-  border-radius: 8px;
-  font-family: "Montserrat", sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+  color: white;
 }
 
 .botonPeligro:hover:not(:disabled) {
-  background-color: #fdecea;
-}
-
-.botonPeligro:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
+  background-color: #a32f23;
+  border-color: #a32f23;
 }
 
 .tabla tbody tr:last-child td {

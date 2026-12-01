@@ -21,6 +21,8 @@ interface TablaDatosProps<T> {
   cargando?: boolean;
   placeholderBusqueda?: string;
   mensajeVacio?: string;
+  porPagina?: number;
+  reiniciarPaginaCon?: string;
 }
 
 type Direccion = "asc" | "desc";
@@ -46,9 +48,18 @@ export default function TablaDatos<T>({
   cargando = false,
   placeholderBusqueda = "Buscar...",
   mensajeVacio = "No hay registros para mostrar",
+  porPagina,
+  reiniciarPaginaCon,
 }: TablaDatosProps<T>) {
   const [busqueda, setBusqueda] = useState("");
   const [orden, setOrden] = useState<{ clave: string; direccion: Direccion } | null>(null);
+  const [pagina, setPagina] = useState(1);
+  const [claveReinicio, setClaveReinicio] = useState(reiniciarPaginaCon);
+
+  if (reiniciarPaginaCon !== claveReinicio) {
+    setClaveReinicio(reiniciarPaginaCon);
+    setPagina(1);
+  }
 
   const filasVisibles = useMemo(() => {
     const termino = busqueda.trim().toLowerCase();
@@ -72,7 +83,29 @@ export default function TablaDatos<T>({
     );
   }, [datos, columnas, busqueda, orden]);
 
+  const totalPaginas = porPagina
+    ? Math.max(1, Math.ceil(filasVisibles.length / porPagina))
+    : 1;
+  const paginaActual = Math.min(pagina, totalPaginas);
+  const filasPagina = porPagina
+    ? filasVisibles.slice((paginaActual - 1) * porPagina, paginaActual * porPagina)
+    : filasVisibles;
+
+  const textoConteo = (() => {
+    if (!porPagina || filasVisibles.length === 0) {
+      return `Mostrando ${filasVisibles.length} de ${datos.length}`;
+    }
+    const desde = (paginaActual - 1) * porPagina + 1;
+    const hasta = Math.min(paginaActual * porPagina, filasVisibles.length);
+    const total =
+      filasVisibles.length === datos.length
+        ? ""
+        : ` · ${datos.length} en total`;
+    return `Mostrando ${desde}–${hasta} de ${filasVisibles.length}${total}`;
+  })();
+
   const cambiarOrden = (clave: string) => {
+    setPagina(1);
     setOrden((actual) =>
       actual?.clave === clave && actual.direccion === "asc"
         ? { clave, direccion: "desc" }
@@ -95,7 +128,10 @@ export default function TablaDatos<T>({
           className={styles.buscador}
           placeholder={placeholderBusqueda}
           value={busqueda}
-          onChange={(evento) => setBusqueda(evento.target.value)}
+          onChange={(evento) => {
+            setBusqueda(evento.target.value);
+            setPagina(1);
+          }}
         />
         {filtros && <div className={styles.filtros}>{filtros}</div>}
       </div>
@@ -138,7 +174,7 @@ export default function TablaDatos<T>({
                 </td>
               </tr>
             ) : (
-              filasVisibles.map((fila) => (
+              filasPagina.map((fila) => (
                 <tr key={obtenerClave(fila)}>
                   {columnas.map((columna) => (
                     <td key={columna.clave}>
@@ -156,9 +192,33 @@ export default function TablaDatos<T>({
       </div>
 
       {!cargando && (
-        <p className={styles.conteo}>
-          Mostrando {filasVisibles.length} de {datos.length}
-        </p>
+        <div className={styles.pie}>
+          <p className={styles.conteo}>{textoConteo}</p>
+
+          {porPagina && totalPaginas > 1 && (
+            <nav className={styles.paginacion} aria-label="Paginación">
+              <button
+                type="button"
+                className={styles.botonPagina}
+                onClick={() => setPagina(paginaActual - 1)}
+                disabled={paginaActual === 1}
+              >
+                ← Anterior
+              </button>
+              <span className={styles.indicadorPagina}>
+                Página {paginaActual} de {totalPaginas}
+              </span>
+              <button
+                type="button"
+                className={styles.botonPagina}
+                onClick={() => setPagina(paginaActual + 1)}
+                disabled={paginaActual === totalPaginas}
+              >
+                Siguiente →
+              </button>
+            </nav>
+          )}
+        </div>
       )}
     </div>
   );

@@ -42,19 +42,20 @@
 }
 
 .botonDesactivar {
-  background: white;
-  border: 1px solid #9d2449;
-  color: #9d2449;
+  background-color: #f3e9d8;
+  border: 1px solid #b38e5d;
+  color: #6b4e1f;
   padding: 6px 14px;
   border-radius: 8px;
   font-family: inherit;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
-.botonDesactivar:hover {
-  background-color: #f7e9ee;
+.botonDesactivar:hover:not(:disabled) {
+  background-color: #e8d7b8;
 }
 
 .sinAccion {
@@ -78,19 +79,21 @@
 }
 
 .botonActivar {
-  background: white;
+  background-color: #1e7a3c;
   border: 1px solid #1e7a3c;
-  color: #1e7a3c;
+  color: white;
   padding: 6px 14px;
   border-radius: 8px;
   font-family: inherit;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
-.botonActivar:hover {
-  background-color: #e6f4ea;
+.botonActivar:hover:not(:disabled) {
+  background-color: #17602f;
+  border-color: #17602f;
 }
 
 .botonActivar:disabled,
