@@ -81,7 +81,7 @@ function MapaRecorrido({
   seguir,
   mostrarRecorrido = true,
 }: MapaRecorridoProps) {
-  const contenedor = useRef<HTMLDivElemenst | null>(null);
+  const contenedor = useRef<HTMLDivElement | null>(null);
   const mapa = useRef<mapboxgl.Map | null>(null);
 
   // Marcador de la ubicación actual del camión

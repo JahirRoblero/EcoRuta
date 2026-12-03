@@ -11,6 +11,8 @@ import { iniciarSesion } from "../../services/api";
 import logoEcorrutaBlanco from "../../assets/img/LogoEcorrutaCirculo.png";
 import logoEcorruta from "../../assets/img/LogoEcorrutaBlanco.png";
 import logoEcorruta2 from "../../assets/img/LogoEcorruta.png";
+import iconoVer from "../../assets/img/icono-ver.svg";
+import icnonoNover from "../../assets/img/icono-nover.svg";
 import { useAuth, obtenerRol } from "../../context/AuthContext";
 import type { Rol } from "../../context/AuthContext";
 
@@ -31,6 +33,7 @@ export default function Login() {
   const [mostrarAcercaDe, setMostrarAcercaDe] = useState(false);
   const [errorCorreo, setErrorCorreo] = useState("");
   const [errorContrasena, setErrorContrasena] = useState("");
+  const[mostrarContrasena, setMostrarContrasena] = useState(false);
 
   const manejarLogin = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -132,6 +135,7 @@ export default function Login() {
                 </small>
               )}
             </div>
+            
             <div>
               <label htmlFor="contrasena">
                 Contraseña
@@ -140,40 +144,52 @@ export default function Login() {
                   *
                 </span>
               </label>
-              <input
-                id="contrasena"
-                type="password"
-                autoComplete="current-password"
-                value={contrasena}
-                className={errorContrasena ? styles.campoConError : undefined}
-                aria-invalid={Boolean(errorContrasena)}
-                aria-describedby={
-                  errorContrasena ? "contrasena-error" : undefined
-                }
-                onChange={(e) => {
-                  setContrasena(e.target.value);
-                  setErrorContrasena("");
-                }}
-                required
-              />
+              <div className={styles.contenedorContrasena}>
+                <input
+                  id="contrasena"
+                  type={mostrarContrasena ? "text" : "password"}
+                  autoComplete="current-password"
+                  value={contrasena}
+                  className={errorContrasena ? styles.campoConError : undefined}
+                  aria-invalid={Boolean(errorContrasena)}
+                  aria-describedby={
+                    errorContrasena ? "contrasena-error" : undefined
+                  }
+                  onChange={(e) => {
+                    setContrasena(e.target.value);
+                    setErrorContrasena("");
+                  }}
+                  required
+                />
+
+                <button
+                  type="button"
+                  className={styles.botonVerContrasena}
+                  aria-label="Mostrar contraseña"
+                  onClick={() =>{mostrarContrasena ? setMostrarContrasena(false) : setMostrarContrasena(true)} }
+                >
+                  <img src={mostrarContrasena ? iconoVer :icnonoNover} alt="" />
+                </button>
+            </div>
               {errorContrasena && (
                 <small id="contrasena-error" className={styles.errorCampo}>
                   {errorContrasena}
                 </small>
               )}
+              
             </div>
             {error && (
               <div className={styles.alerta} role="alert">
                 {error}
               </div>
             )}
-            <button
-              className={styles.botonIniciarSesion}
-              type="submit"
-              disabled={cargando}
-            >
-              {cargando ? "Ingresando..." : "Iniciar sesión"}
-            </button>
+           <button
+            className={styles.botonIniciarSesion}
+            type="submit"
+            disabled={cargando}
+          >
+            {cargando ? "Ingresando..." : "Iniciar sesión"}
+          </button>
 
             <button
               className={styles.botonRegistro}
@@ -182,6 +198,10 @@ export default function Login() {
             >
               Registrate
             </button>
+            <div className={styles.contenedorRecuperarContrasena}>
+              <a href="/recuperar-contrasena">Olvide mi contraseña</a>
+            </div>
+            
           </form>
 
           <div>
