@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { useNavigate, useLocation } from "react-router";
+import { Typewriter } from "react-simple-typewriter";
+import { motion } from "motion/react";
 import {
   limpiarCorreo,
   validarCorreo,
@@ -9,6 +11,8 @@ import {
 import styles from "./Login.module.css";
 import { iniciarSesion } from "../../services/api";
 import logoEcorrutaBlanco from "../../assets/img/LogoEcorrutaCirculo.png";
+import logoNegro from "../../assets/img/LogoNegroEcorruta.png";
+
 import logoEcorruta from "../../assets/img/LogoEcorrutaBlanco.png";
 import logoEcorruta2 from "../../assets/img/LogoEcorruta.png";
 import iconoVer from "../../assets/img/icono-ver.svg";
@@ -33,7 +37,16 @@ export default function Login() {
   const [mostrarAcercaDe, setMostrarAcercaDe] = useState(false);
   const [errorCorreo, setErrorCorreo] = useState("");
   const [errorContrasena, setErrorContrasena] = useState("");
-  const[mostrarContrasena, setMostrarContrasena] = useState(false);
+  const [mostrarContrasena, setMostrarContrasena] = useState(false);
+  const [mostrarLogoNegro, setMostrarLogoNegro] = useState(false);
+
+  useEffect(() => {
+    const intervalo = setInterval(() => {
+      setMostrarLogoNegro((anterior) => !anterior);
+    }, 3500);
+
+    return () => clearInterval(intervalo);
+  }, []);
 
   const manejarLogin = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -58,7 +71,10 @@ export default function Login() {
     setCargando(true);
 
     try {
-      const datos = await iniciarSesion(correo.trim().toLowerCase(), contrasena);
+      const datos = await iniciarSesion(
+        correo.trim().toLowerCase(),
+        contrasena,
+      );
 
       guardarSesion(datos.token);
 
@@ -86,17 +102,48 @@ export default function Login() {
 
           <div className="titulo">
             <h1>Ecorruta</h1>
-            <p>POR UNA COLONIA MAS LIMPIA</p>
+
+            <p>
+              <Typewriter
+                words={["POR UNA COLONIA MÁS LIMPIA", "EQUIPO 1 PRESENTE"]}
+                loop={0}
+                cursor
+                cursorStyle="|"
+                typeSpeed={100}
+                deleteSpeed={50}
+                delaySpeed={2000}
+              />
+            </p>
           </div>
         </div>
       </nav>
       <main className={styles["pagina-login"]}>
         <div className={styles.divisioniIzquierda}>
-          <img
-            className={styles.logisimo}
-            src={logoEcorrutaBlanco}
-            alt="Oaxaca Limpia"
-          ></img>
+          <div style={{ display: "grid", placeItems: "center" }}>
+            <motion.img
+              className={styles.logisimo}
+              src={logoEcorrutaBlanco}
+              alt={mostrarLogoNegro ? "" : "Logo de Ecorruta"}
+              style={{ gridArea: "1 / 1" }}
+              animate={{
+                opacity: mostrarLogoNegro ? 0 : 1,
+                scale: mostrarLogoNegro ? 0.95 : 1,
+              }}
+              transition={{ duration: 0.8, ease: "easeInOut" }}
+            />
+
+            <motion.img
+              className={styles.logisimo}
+              src={logoNegro}
+              alt={mostrarLogoNegro ? "Logo de Ecorruta" : ""}
+              style={{ gridArea: "1 / 1" }}
+              animate={{
+                opacity: mostrarLogoNegro ? 1 : 0,
+                scale: mostrarLogoNegro ? 1 : 0.95,
+              }}
+              transition={{ duration: 0.8, ease: "easeInOut" }}
+            />
+          </div>
           <h1 className={styles.titulo}>Ingresa con tu e‑mail</h1>
 
           <form
@@ -135,7 +182,7 @@ export default function Login() {
                 </small>
               )}
             </div>
-            
+
             <div>
               <label htmlFor="contrasena">
                 Contraseña
@@ -166,30 +213,36 @@ export default function Login() {
                   type="button"
                   className={styles.botonVerContrasena}
                   aria-label="Mostrar contraseña"
-                  onClick={() =>{mostrarContrasena ? setMostrarContrasena(false) : setMostrarContrasena(true)} }
+                  onClick={() => {
+                    mostrarContrasena
+                      ? setMostrarContrasena(false)
+                      : setMostrarContrasena(true);
+                  }}
                 >
-                  <img src={mostrarContrasena ? iconoVer :icnonoNover} alt="" />
+                  <img
+                    src={mostrarContrasena ? iconoVer : icnonoNover}
+                    alt=""
+                  />
                 </button>
-            </div>
+              </div>
               {errorContrasena && (
                 <small id="contrasena-error" className={styles.errorCampo}>
                   {errorContrasena}
                 </small>
               )}
-              
             </div>
             {error && (
               <div className={styles.alerta} role="alert">
                 {error}
               </div>
             )}
-           <button
-            className={styles.botonIniciarSesion}
-            type="submit"
-            disabled={cargando}
-          >
-            {cargando ? "Ingresando..." : "Iniciar sesión"}
-          </button>
+            <button
+              className={styles.botonIniciarSesion}
+              type="submit"
+              disabled={cargando}
+            >
+              {cargando ? "Ingresando..." : "Iniciar sesión"}
+            </button>
 
             <button
               className={styles.botonRegistro}
@@ -201,7 +254,6 @@ export default function Login() {
             <div className={styles.contenedorRecuperarContrasena}>
               <a href="/recuperar-contrasena">Olvide mi contraseña</a>
             </div>
-            
           </form>
 
           <div>
@@ -280,11 +332,37 @@ export default function Login() {
         )}
 
         <div className={styles.divisionDerecha}>
-          <img
-            className={styles.oaxacaLimpia}
-            src={logoEcorrutaBlanco}
-            alt="Oaxaca Limpia"
-          ></img>
+          <div style={{ display: "grid", placeItems: "center" }}>
+            <motion.img
+              className={styles.oaxacaLimpia}
+              src={logoEcorrutaBlanco}
+              alt={mostrarLogoNegro ? "" : "Logo de Ecorruta"}
+              style={{ gridArea: "1 / 1" }}
+              animate={{
+                opacity: mostrarLogoNegro ? 0 : 1,
+                scale: mostrarLogoNegro ? 0.95 : 1,
+              }}
+              transition={{
+                duration: 0.8,
+                ease: "easeInOut",
+              }}
+            />
+
+            <motion.img
+              className={styles.oaxacaLimpia}
+              src={logoNegro}
+              alt={mostrarLogoNegro ? "Logo de Ecorruta" : ""}
+              style={{ gridArea: "1 / 1" }}
+              animate={{
+                opacity: mostrarLogoNegro ? 1 : 0,
+                scale: mostrarLogoNegro ? 1 : 0.95,
+              }}
+              transition={{
+                duration: 0.8,
+                ease: "easeInOut",
+              }}
+            />
+          </div>
         </div>
       </main>
     </>

@@ -76,9 +76,6 @@ function Registro() {
   const [mensaje, setMensaje] = useState("");
   const [errores, setErrores] = useState<Errores>({});
 
-  // ------------------------------------------------------------
-  // Validación por campo
-  // ------------------------------------------------------------
 
   const validarCampo = (campo: Campo): string => {
     switch (campo) {
@@ -228,10 +225,6 @@ function Registro() {
     return () => window.clearTimeout(timer);
   }, [segundosEspera]);
 
-  // ------------------------------------------------------------
-  // Envío
-  // ------------------------------------------------------------
-
   const solicitarCodigo = async () => {
     setError("");
     setMensaje("");
@@ -297,10 +290,6 @@ function Registro() {
       setRegistrando(false);
     }
   };
-
-  // ------------------------------------------------------------
-  // Vista
-  // ------------------------------------------------------------
 
   const etiqueta = (texto: string, obligatorio = true): ReactNode => (
     <>

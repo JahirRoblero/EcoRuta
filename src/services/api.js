@@ -137,6 +137,14 @@ export function enviarCodigoVerificacion(correo) {
   });
 }
 
+export function enviarCodigoRecuperacion(correo) {
+  return apiFetch("/api/auth/recuperacion/enviar-codigo", {
+    method: "POST",
+    requiereAuth: false,
+    body: JSON.stringify({ correo }),
+  });
+}
+
 // ------------------------------------------------------------
 // Operador (rol CONDUCTOR)
 // ------------------------------------------------------------

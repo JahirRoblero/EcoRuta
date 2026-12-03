@@ -21,13 +21,14 @@ import Registro from "./pages/Registro/Registro";
 import MiPerfil from "./pages/MiPerfil/MiPerfil";
 import PanelOperador from "./pages/Operador/PanelOperador";
 import Asignaciones from "./pages/Admin/Asignaciones";
+import RecuperarContrasena from "./pages/recuperar-contraseña/RecuperarContrasena";
 
 function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/registro" element={<Registro />} />
-
+      <Route path="/recuperar-contrasena" element={<RecuperarContrasena />} />
       <Route element={<RutaProtegida />}>
         <Route path="/" element={<Inicio />} />
         <Route path="/rutas" element={<Rutas />} />
