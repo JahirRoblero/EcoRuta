@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router";
+import { motion } from "motion/react";
 import { useAuth } from "../../context/AuthContext";
 import Icono from "../../pages/Admin/IconosInicio";
 import logoOaxaca from "../../assets/img/logoOaxacaOficial.png";
@@ -72,11 +73,20 @@ export default function BarraLateralAdmin() {
               to={opcion.ruta}
               end={opcion.exacto}
               onClick={cerrarMenu}
-              className={({ isActive }) =>
-                `${styles.opcion} ${isActive ? styles.activo : ""}`
-              }
+              className={styles.opcion}
             >
-              {opcion.etiqueta}
+              {({ isActive }) => (
+                <>
+                  {isActive && (
+                    <motion.span
+                      layoutId="indicador-menu-admin"
+                      className={styles.indicador}
+                      transition={{ type: "spring", stiffness: 420, damping: 38 }}
+                    />
+                  )}
+                  <span className={styles.textoOpcion}>{opcion.etiqueta}</span>
+                </>
+              )}
             </NavLink>
           ))}
         </nav>

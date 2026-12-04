@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
+import { motion } from "motion/react";
 import styles from "./TablaDatos.module.css";
 
 type ValorCelda = string | number | boolean | null | undefined;
@@ -174,8 +175,13 @@ export default function TablaDatos<T>({
                 </td>
               </tr>
             ) : (
-              filasPagina.map((fila) => (
-                <tr key={obtenerClave(fila)}>
+              filasPagina.map((fila, indice) => (
+                <motion.tr
+                  key={obtenerClave(fila)}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.2, delay: Math.min(indice, 10) * 0.03 }}
+                >
                   {columnas.map((columna) => (
                     <td key={columna.clave}>
                       {columna.render
@@ -184,7 +190,7 @@ export default function TablaDatos<T>({
                     </td>
                   ))}
                   {acciones && <td className={styles.celdaAcciones}>{acciones(fila)}</td>}
-                </tr>
+                </motion.tr>
               ))
             )}
           </tbody>
