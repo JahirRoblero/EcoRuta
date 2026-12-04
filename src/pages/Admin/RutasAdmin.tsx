@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import styles from "./RutasAdmin.module.css";
 import ModalConfirmacion from "../../components/Admin/ModalConfirmacion";
 import FormularioRuta from "../../components/Admin/FormularioRuta";
@@ -288,8 +289,13 @@ export default function RutasAdmin() {
               </tr>
             </thead>
             <tbody>
-              {rutasFiltradas.map((ruta) => (
-                <tr key={ruta.nombre}>
+              {rutasFiltradas.map((ruta, indice) => (
+                <motion.tr
+                  key={ruta.nombre}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.2, delay: Math.min(indice, 10) * 0.03 }}
+                >
                   <td className={styles.nombreCelda}>{ruta.nombre}</td>
                   <td className={styles.descripcionCelda}>
                     {ruta.descripcion || "—"}
@@ -346,24 +352,27 @@ export default function RutasAdmin() {
                       </button>
                     </div>
                   </td>
-                </tr>
+                </motion.tr>
               ))}
             </tbody>
           </table>
         </div>
       )}
 
-      {formulario && (
-        <FormularioRuta
-          modo={formulario.modo}
-          inicial={formulario.inicial}
-          colonias={colonias}
-          guardando={guardando}
-          errorServidor={errorForm}
-          onGuardar={guardar}
-          onCancelar={() => setFormulario(null)}
-        />
-      )}
+      <AnimatePresence>
+        {formulario && (
+          <FormularioRuta
+            key="formulario-ruta"
+            modo={formulario.modo}
+            inicial={formulario.inicial}
+            colonias={colonias}
+            guardando={guardando}
+            errorServidor={errorForm}
+            onGuardar={guardar}
+            onCancelar={() => setFormulario(null)}
+          />
+        )}
+      </AnimatePresence>
 
       <ModalConfirmacion
         abierto={rutaAEliminar !== null}

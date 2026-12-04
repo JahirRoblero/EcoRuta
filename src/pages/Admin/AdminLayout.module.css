@@ -9,6 +9,24 @@
   min-height: 100vh;
 }
 
+.layout :global(button) {
+  transition:
+    transform 0.12s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.layout :global(button:not(:disabled):active) {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layout :global(button:not(:disabled):active) {
+    transform: none;
+  }
+}
+
 @media (max-width: 768px) {
   .contenido {
     margin-left: 0;

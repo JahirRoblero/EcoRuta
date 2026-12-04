@@ -50,8 +50,9 @@
 }
 
 .opcion {
+  position: relative;
   display: block;
-  padding: 14px 24px;
+  padding: 14px 24px 14px 28px;
   color: white;
   text-decoration: none;
   font-family: "Montserrat", sans-serif;
@@ -59,17 +60,34 @@
   font-size: 0.95rem;
   text-transform: uppercase;
   letter-spacing: 0.3px;
-  border-left: 4px solid transparent;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .opcion:hover {
   background-color: rgba(255, 255, 255, 0.08);
 }
 
-.opcion.activo {
+.indicador {
+  position: absolute;
+  inset: 0;
   background-color: rgba(0, 0, 0, 0.2);
-  border-left-color: #b38e5d;
+  border-left: 4px solid #b38e5d;
+}
+
+.textoOpcion {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.opcion:hover .textoOpcion {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opcion:hover .textoOpcion {
+    transform: none;
+  }
 }
 
 .panel {
@@ -194,6 +212,11 @@
 
   .panelAbierto {
     display: flex;
+    animation: abrirMenu 0.2s ease-out;
+  }
+
+  .fondo {
+    animation: aparecerFondo 0.2s ease-out;
   }
 
   .menu {
@@ -202,11 +225,38 @@
   }
 
   .opcion {
-    padding: 13px 20px;
+    padding: 13px 20px 13px 24px;
     font-size: 0.85rem;
   }
 
   .pie {
     padding: 14px 16px 16px;
+  }
+}
+
+@keyframes abrirMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aparecerFondo {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panelAbierto,
+  .fondo {
+    animation: none;
   }
 }
