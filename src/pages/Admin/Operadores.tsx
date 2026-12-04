@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import TablaDatos from "../../components/Admin/TablaDatos";
 import type { Columna } from "../../components/Admin/TablaDatos";
 import {
@@ -319,9 +320,17 @@ export default function Operadores() {
         />
       </section>
 
+      <AnimatePresence>
       {formularioAbierto && (
-        <div className={styles.fondo} onClick={cerrarFormulario}>
-          <form
+        <motion.div
+          className={styles.fondo}
+          onClick={cerrarFormulario}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+        >
+          <motion.form
             className={styles.modal}
             role="dialog"
             aria-modal="true"
@@ -329,6 +338,10 @@ export default function Operadores() {
             onClick={(evento) => evento.stopPropagation()}
             onSubmit={guardar}
             noValidate
+            initial={{ opacity: 0, scale: 0.96, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 10 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
           >
             <h2 id="titulo-alta">Dar de alta conductor</h2>
             <p className={styles.ayuda}>
@@ -422,9 +435,10 @@ export default function Operadores() {
                 {guardando ? "Guardando…" : "Dar de alta"}
               </button>
             </div>
-          </form>
-        </div>
+          </motion.form>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 }

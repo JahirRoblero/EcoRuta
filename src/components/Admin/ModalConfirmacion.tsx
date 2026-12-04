@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from "motion/react";
 import styles from "./ModalConfirmacion.module.css";
 
 interface ModalConfirmacionProps {
@@ -19,28 +20,41 @@ export default function ModalConfirmacion({
   onConfirmar,
   onCancelar,
 }: ModalConfirmacionProps) {
-  if (!abierto) return null;
-
   return (
-    <div className={styles.fondo} onClick={onCancelar}>
-      <div
-        className={styles.modal}
-        role="dialog"
-        aria-modal="true"
-        onClick={(evento) => evento.stopPropagation()}
-      >
-        <h2 className={styles.titulo}>{titulo}</h2>
-        <p className={styles.mensaje}>{mensaje}</p>
+    <AnimatePresence>
+      {abierto && (
+        <motion.div
+          className={styles.fondo}
+          onClick={onCancelar}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+        >
+          <motion.div
+            className={styles.modal}
+            role="dialog"
+            aria-modal="true"
+            onClick={(evento) => evento.stopPropagation()}
+            initial={{ opacity: 0, scale: 0.95, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 8 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+          >
+            <h2 className={styles.titulo}>{titulo}</h2>
+            <p className={styles.mensaje}>{mensaje}</p>
 
-        <div className={styles.acciones}>
-          <button className={styles.botonCancelar} onClick={onCancelar}>
-            {textoCancelar}
-          </button>
-          <button className={styles.botonConfirmar} onClick={onConfirmar}>
-            {textoConfirmar}
-          </button>
-        </div>
-      </div>
-    </div>
+            <div className={styles.acciones}>
+              <button className={styles.botonCancelar} onClick={onCancelar}>
+                {textoCancelar}
+              </button>
+              <button className={styles.botonConfirmar} onClick={onConfirmar}>
+                {textoConfirmar}
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
