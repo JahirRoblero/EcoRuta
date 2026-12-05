@@ -105,3 +105,26 @@
   cursor: pointer;
   width: 100%;
 }
+
+
+.botonVerContrasena {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.contenedorContrasena {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.botonVerContrasena img {
+  width: 22px;
+  height: 22px;
+}

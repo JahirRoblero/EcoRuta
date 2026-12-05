@@ -5,8 +5,12 @@ import { useEffect, useState } from "react";
 import { enviarCodigoRecuperacion } from "../../services/api";
 import { verificarCodigoRecuperacion } from "../../services/api";
 import { useNavigate } from "react-router";
+import { useLocation } from "react-router";
+import { actualizarContrasena } from "../../services/api";
+
 function RecuperarContrasena() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [codigoEnviado, setCodigoEnviado] = useState(false);
   const [codigoVerificacion, setCodigoVerificacion] = useState("");
@@ -16,6 +20,14 @@ function RecuperarContrasena() {
   const [segundosEspera, setSegundosEspera] = useState(0);
   const [correo, setCorreo] = useState("");
 
+  const token = location.state?.token;
+  useEffect(() => {
+  if (!token) {
+    navigate("/recuperar-contrasena", {
+      replace: true,
+    });
+  }
+}, [token, navigate]);
   useEffect(() => {
     if (segundosEspera <= 0) return;
 
@@ -68,6 +80,8 @@ function RecuperarContrasena() {
     e.preventDefault();
     setError("");
 
+    if (enviando) return;
+
     if (!codigoEnviado) {
       await solicitarCodigo();
       return;
@@ -81,20 +95,25 @@ function RecuperarContrasena() {
     setEnviando(true);
 
     try {
-      await verificarCodigoRecuperacion(
+      const respuesta = await verificarCodigoRecuperacion(
         correo.trim().toLowerCase(),
         codigoVerificacion,
       );
 
+      if (!respuesta.token) {
+        setError("No se recibió el token de recuperación.");
+        return;
+      }
+
       navigate("/actualizar-contrasena", {
         state: {
-          codigoVerificado: true,
-          correo: correo.trim().toLowerCase(),
+          token: respuesta.token,
         },
         replace: true,
       });
     } catch (err: unknown) {
       const fallo = err as Error & { status?: number };
+
       setError(
         fallo.status === 400
           ? "El código de verificación es inválido o ha expirado."

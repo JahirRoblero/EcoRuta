@@ -225,3 +225,10 @@ export function asignarRecorrido(datos) {
     body: JSON.stringify(datos),
   });
 }
+
+export function actualizarContrasena(nuevaContrasena, token) {
+  return apiFetch("/api/recuperacion/actualizar-contrasena", {
+    method: "POST",
+    body: JSON.stringify({ nuevaContrasena, token }),
+  })
+}
