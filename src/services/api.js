@@ -1,7 +1,7 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
 export async function apiFetch(ruta, opciones = {}) {
-  const { requiereAuth = true, headers = {}, ...configuracion } = opciones;
+  const { requiereAuth = true, headers = {}, tipoRespuesta = "json", ...configuracion } = opciones;
 
   const token = localStorage.getItem("token");
 
@@ -49,6 +49,10 @@ export async function apiFetch(ruta, opciones = {}) {
 
   if (respuesta.status === 204) {
     return null;
+  }
+
+  if (tipoRespuesta === "texto") {
+    return respuesta.text();
   }
 
   return respuesta.json();
@@ -229,6 +233,8 @@ export function asignarRecorrido(datos) {
 export function actualizarContrasena(nuevaContrasena, token) {
   return apiFetch("/api/recuperacion/actualizar-contrasena", {
     method: "POST",
+    requiereAuth: false,
+    tipoRespuesta: "texto",
     body: JSON.stringify({ nuevaContrasena, token }),
-  })
+  });
 }

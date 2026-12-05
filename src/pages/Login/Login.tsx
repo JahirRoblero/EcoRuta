@@ -231,6 +231,9 @@ export default function Login() {
                 </small>
               )}
             </div>
+            {typeof location.state?.mensaje === "string" && !error && (
+              <p role="status">{location.state.mensaje}</p>
+            )}
             {error && (
               <div className={styles.alerta} role="alert">
                 {error}
