@@ -69,6 +69,13 @@
     min-height: 100vh;
 }
 
+.formulario {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
 .formularioGrupo{
   display: flex;
   flex-direction: column;
@@ -80,6 +87,11 @@
   padding: 10px;
   border: 1px solid #ccc;
   border-radius: 4px;
+}
+
+.formulario label {
+  color: #9d2449;
+  font-weight: 600;
 }
 
 .formularioGrupo button {

@@ -3,8 +3,12 @@ import { Typewriter } from "react-simple-typewriter";
 import logoEcorruta from "../../assets/img/LogoEcorrutaBlanco.png";
 import { useState } from "react";
 import { enviarCodigoRecuperacion } from "../../services/api";
+import { verificarCodigoRecuperacion } from "../../services/api";
+import { useNavigate } from "react-router-dom";
 
 function RecuperarContrasena() {
+  const navigate = useNavigate();
+
   const [codigoEnviado, setCodigoEnviado] = useState(false);
   const [codigoVerificacion, setCodigoVerificacion] = useState("");
   const [error, setError] = useState("");
@@ -12,6 +16,7 @@ function RecuperarContrasena() {
   const [enviando, setEnviando] = useState(false);
   const [segundosEspera, setSegundosEspera] = useState(0);
   const [correo, setCorreo] = useState("");
+  const [codigoVerificado, setCodigoVerificado] = useState(false);
 
   const solicitarCodigo = async () => {
     setError("");
@@ -60,7 +65,26 @@ function RecuperarContrasena() {
       return;
     }
 
-    
+    if (codigoVerificacion.length !== 5) {
+      setError("Ingresa un código de verificación válido de 5 dígitos.");
+      return;
+    }
+
+    setEnviando(true);
+
+    try {
+      await verificarCodigoRecuperacion(correo, codigoVerificacion);  
+      setCodigoVerificado(true);
+    } catch (err: unknown) {
+      const fallo = err as Error & { status?: number };
+      setError(
+        fallo.status === 400
+          ? "El código de verificación es inválido o ha expirado."
+          : "No se pudo verificar el código. Inténtalo de nuevo."
+      );
+    } finally {
+      setEnviando(false);
+    }
   };
 
   return (
@@ -138,15 +162,14 @@ function RecuperarContrasena() {
               </p>
             )}
 
+            {codigoEnviado && (<label>Ingresa el codigo</label>)}
+
             <button type="submit" className={styles.boton} disabled={enviando}>
               {enviando
                 ? "Enviando..."
                 : codigoEnviado
                   ? "Verificar código"
                   : "Solicitar código"}
-            </button>
-            <button type="submit" className={styles.boton}>
-              {codigoEnviado ? "Verificar código" : "Solicitar código"}
             </button>
           </div>
         </form>
