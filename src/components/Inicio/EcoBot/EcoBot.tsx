@@ -25,16 +25,19 @@ export default function EcoBot() {
   const [entrada, setEntrada] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState("");
-  const finalRef = useRef<HTMLDivElement | null>(null);
+  const mensajesRef = useRef<HTMLDivElement | null>(null);
   const entradaRef = useRef<HTMLTextAreaElement | null>(null);
   const controladorRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    if (abierto) {
-      finalRef.current?.scrollIntoView({ block: "end", behavior: "smooth" });
-      entradaRef.current?.focus();
+    if (abierto) entradaRef.current?.focus();
+  }, [abierto]);
+
+  useEffect(() => {
+    if (abierto && mensajesRef.current) {
+      mensajesRef.current.scrollTop = mensajesRef.current.scrollHeight;
     }
-  }, [abierto, mensajes, enviando]);
+  }, [abierto, mensajes, enviando, error]);
 
   useEffect(() => {
     return () => controladorRef.current?.abort();
@@ -112,7 +115,7 @@ export default function EcoBot() {
             </button>
           </header>
 
-          <div className={styles.mensajes} aria-live="polite" aria-relevant="additions">
+          <div ref={mensajesRef} className={styles.mensajes} aria-live="polite" aria-relevant="additions">
             {mensajes.map((mensaje, indice) => (
               <div
                 key={indice}
@@ -147,7 +150,6 @@ export default function EcoBot() {
             {error && (
               <p className={styles.error} role="alert">{error}</p>
             )}
-            <div ref={finalRef} />
           </div>
 
           <form
