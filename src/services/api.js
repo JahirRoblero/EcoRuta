@@ -138,7 +138,7 @@ export function enviarCodigoVerificacion(correo) {
 }
 
 export function enviarCodigoRecuperacion(correo) {
-  return apiFetch("/api/auth/recuperacion/enviar-codigo", {
+  return apiFetch("/api/auth/recuperar/enviar-codigo", {
     method: "POST",
     requiereAuth: false,
     body: JSON.stringify({ correo }),
@@ -153,9 +153,6 @@ export function verificarCodigoRecuperacion(correo, codigoVerificacion) {
   });
 }
 
-// ------------------------------------------------------------
-// Operador (rol CONDUCTOR)
-// ------------------------------------------------------------
 
 export function obtenerEjecucionesOperador(fecha) {
   const consulta = fecha ? `?fecha=${encodeURIComponent(fecha)}` : "";

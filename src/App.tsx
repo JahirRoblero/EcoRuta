@@ -22,13 +22,28 @@ import MiPerfil from "./pages/MiPerfil/MiPerfil";
 import PanelOperador from "./pages/Operador/PanelOperador";
 import Asignaciones from "./pages/Admin/Asignaciones";
 import RecuperarContrasena from "./pages/recuperar-contraseña/RecuperarContrasena";
+import RutaRecuperacion from "../src/components/RutaRecuperacion/RutaRecuperacion";
+import ActualizarContrasena from "./pages/ActualizarContrasena/ActualizarContrasena";
 
 function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/registro" element={<Registro />} />
-      <Route path="/recuperar-contrasena" element={<RecuperarContrasena />} />
+
+      <Route
+        path="/recuperar-contrasena"
+        element={<RecuperarContrasena />}
+      />
+
+      {/* Ruta protegida para recuperar contraseña */}
+      <Route element={<RutaRecuperacion />}>
+        <Route
+          path="/actualizar-contrasena"
+          element={<ActualizarContrasena />}
+        />
+      </Route>
+
       <Route element={<RutaProtegida />}>
         <Route path="/" element={<Inicio />} />
         <Route path="/rutas" element={<Rutas />} />
@@ -57,5 +72,6 @@ function App() {
     </Routes>
   );
 }
+
 
 export default App;

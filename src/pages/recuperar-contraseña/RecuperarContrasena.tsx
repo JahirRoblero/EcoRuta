@@ -1,11 +1,10 @@
 import styles from "./RecuperarContrasena.module.css";
 import { Typewriter } from "react-simple-typewriter";
 import logoEcorruta from "../../assets/img/LogoEcorrutaBlanco.png";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { enviarCodigoRecuperacion } from "../../services/api";
 import { verificarCodigoRecuperacion } from "../../services/api";
-import { useNavigate } from "react-router-dom";
-
+import { useNavigate } from "react-router";
 function RecuperarContrasena() {
   const navigate = useNavigate();
 
@@ -16,7 +15,16 @@ function RecuperarContrasena() {
   const [enviando, setEnviando] = useState(false);
   const [segundosEspera, setSegundosEspera] = useState(0);
   const [correo, setCorreo] = useState("");
-  const [codigoVerificado, setCodigoVerificado] = useState(false);
+
+  useEffect(() => {
+    if (segundosEspera <= 0) return;
+
+    const temporizador = setTimeout(() => {
+      setSegundosEspera((anterior) => anterior - 1);
+    }, 1000);
+
+    return () => clearTimeout(temporizador);
+  }, [segundosEspera]);
 
   const solicitarCodigo = async () => {
     setError("");
@@ -41,7 +49,7 @@ function RecuperarContrasena() {
       setSegundosEspera(60);
 
       setMensaje(
-        "Si existe una cuenta asociada a ese correo, recibirás un código válido por 10 minutos. Revisa también spam.",
+        "Si existe una cuenta asociada a ese correo recibirás un código.",
       );
     } catch (err: unknown) {
       const fallo = err as Error & { status?: number };
@@ -73,14 +81,24 @@ function RecuperarContrasena() {
     setEnviando(true);
 
     try {
-      await verificarCodigoRecuperacion(correo, codigoVerificacion);  
-      setCodigoVerificado(true);
+      await verificarCodigoRecuperacion(
+        correo.trim().toLowerCase(),
+        codigoVerificacion,
+      );
+
+      navigate("/actualizar-contrasena", {
+        state: {
+          codigoVerificado: true,
+          correo: correo.trim().toLowerCase(),
+        },
+        replace: true,
+      });
     } catch (err: unknown) {
       const fallo = err as Error & { status?: number };
       setError(
         fallo.status === 400
           ? "El código de verificación es inválido o ha expirado."
-          : "No se pudo verificar el código. Inténtalo de nuevo."
+          : "No se pudo verificar el código. Inténtalo de nuevo.",
       );
     } finally {
       setEnviando(false);
@@ -125,7 +143,7 @@ function RecuperarContrasena() {
               maxLength={254}
               value={correo}
               onChange={(e) => setCorreo(e.target.value)}
-              disabled={enviando}
+              disabled={enviando || codigoEnviado}
               required
             />
             {codigoEnviado && (
@@ -162,7 +180,7 @@ function RecuperarContrasena() {
               </p>
             )}
 
-            {codigoEnviado && (<label>Ingresa el codigo</label>)}
+            {codigoEnviado && <label>Ingresa el codigo</label>}
 
             <button type="submit" className={styles.boton} disabled={enviando}>
               {enviando
