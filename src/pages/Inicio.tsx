@@ -4,6 +4,7 @@ import BarraLateral from "../components/Inicio/BarraLateral/BarraLateral";
 import Mapa from "../components/Inicio/Mapa/Mapa";
 import InformacionRuta from "../components/Inicio/InformacionRuta/InformacionRuta";
 import Footer from "../components/Inicio/Footer/Footer";
+import EcoBot from "../components/Inicio/EcoBot/EcoBot";
 import QuejasRapidas from "../components/Inicio/QuejasRapidas/QuejasRapidas";
 import SeguimientoCamion from "../components/Inicio/SeguimientoCamion/SeguimientoCamion";
 import menorque from "../assets/img/menorque.svg";
@@ -214,6 +215,7 @@ function Inicio() {
       )}
 
       <Footer />
+      <EcoBot />
 
       <BarraLateral
         estaAbierto={estaAbierto}

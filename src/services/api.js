@@ -238,3 +238,12 @@ export function actualizarContrasena(nuevaContrasena, token) {
     body: JSON.stringify({ nuevaContrasena, token }),
   });
 }
+
+// El JWT se adjunta automáticamente por apiFetch. Nunca enviar una API key de Gemini desde React.
+export function enviarMensajeEcoBot(mensaje, historial = [], opciones = {}) {
+  return apiFetch("/api/chat/mensaje", {
+    method: "POST",
+    body: JSON.stringify({ mensaje, historial }),
+    ...opciones,
+  });
+}
