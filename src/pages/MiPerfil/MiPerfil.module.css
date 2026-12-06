@@ -196,3 +196,48 @@
     font-size: 1rem;
   }
 }
+
+.cabeceraTarjeta { justify-content: space-between; }
+.camposEdicion { border: 0; padding: 0; margin: 0; min-width: 0; }
+.entrada {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font: inherit;
+  color: #333;
+  background: white;
+}
+.entrada:focus-visible { outline: 2px solid #9d2449; outline-offset: 2px; }
+.entrada:read-only { background-color: #f5f5f5; }
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+.botonPrimario, .botonSecundario {
+  font: inherit;
+  font-weight: 600;
+  padding: 11px 18px;
+  border: 1px solid #9d2449;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.botonPrimario { color: white; background: #9d2449; }
+.botonSecundario { color: #9d2449; background: white; }
+.botonPrimario:disabled, .botonSecundario:disabled { opacity: .6; cursor: not-allowed; }
+.exito {
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-left: 4px solid #267346;
+  background: #e9f5ec;
+  color: #235f3c;
+}
+@media (max-width: 600px) {
+  .acciones > button { flex: 1 1 140px; }
+}

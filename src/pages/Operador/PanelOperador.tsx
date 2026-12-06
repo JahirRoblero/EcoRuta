@@ -35,6 +35,10 @@ interface Ejecucion {
   geometria: string | null;
   placaVehiculo: string;
   numeroEconomico: string;
+  marca?: string | null;
+  modelo?: string | null;
+  capacidadKg?: number | null;
+  estadoVehiculo?: string | null;
   fechaProgramada: string;
   fechaInicio: string | null;
   fechaFin: string | null;
@@ -705,6 +709,7 @@ function PanelOperador() {
             <MapaRecorrido
               key={ejecucionMapa.folioEjecucion}
               geometria={ejecucionMapa.geometria}
+              unidad={ejecucionMapa}
               recorrido={puntosRecorrido}
               posicionActual={puntosRecorrido.at(-1) ?? null}
               seguir={false}
@@ -770,6 +775,7 @@ function PanelOperador() {
               <MapaRecorrido
                 key={enCurso.folioEjecucion}
                 geometria={enCurso.geometria}
+                unidad={enCurso}
                 recorrido={puntosRecorrido}
                 posicionActual={
                   ultimaPosicion
