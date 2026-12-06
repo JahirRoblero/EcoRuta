@@ -32,7 +32,7 @@ interface Horario {
 }
 
 interface MapaProps {
-  geometriaOFI : (activo: boolean) => void;
+  geometriaOFI: (activo: boolean) => void;
 }
 
 interface Seguimiento {
@@ -95,10 +95,10 @@ function SeguimientoCamion({ geometriaOFI }: MapaProps) {
   const [cargando, setCargando] = useState(true);
 
   useEffect(() => {
-  const activo = (seguimiento?.unidades.length ?? 0) > 0;
+    const activo = (seguimiento?.unidades.length ?? 0) > 0;
 
-  geometriaOFI(activo);
-  }, [seguimiento,geometriaOFI]);
+    geometriaOFI(activo);
+  }, [seguimiento, geometriaOFI]);
 
   useEffect(() => {
     let activo = true;
@@ -131,7 +131,6 @@ function SeguimientoCamion({ geometriaOFI }: MapaProps) {
       window.clearInterval(intervalo);
     };
   }, []);
-  
 
   const hoy = diaDeHoy();
 
@@ -155,9 +154,7 @@ function SeguimientoCamion({ geometriaOFI }: MapaProps) {
       )}
 
       {seguimiento && seguimiento.unidades.length > 0 && (
-        
         <div className={styles.unidades}>
-          
           {seguimiento.unidades.map((unidad) => {
             const tienePosicion =
               unidad.latitud !== null && unidad.longitud !== null;
@@ -165,44 +162,66 @@ function SeguimientoCamion({ geometriaOFI }: MapaProps) {
             return (
               <article key={unidad.rutaNombre} className={styles.unidad}>
                 <div className={styles.datosUnidad}>
-                  <div className={styles.rutaCorrecta}><span className={styles.enRecorrido}>En recorrido</span>
-                  <h3>{unidad.rutaNombre}</h3>
-                  <p>Unidad {unidad.numeroEconomico}</p>
+                  <div className={styles.rutaCorrecta}>
+                    <span className={styles.enRecorrido}>En recorrido</span>
 
-                  {tienePosicion ? (
-                    <p>
-                      Última ubicación: {formatearHora(unidad.fechaHora)} (
-                      {textoAntiguedad(unidad.minutosSinActualizar)})
-                    </p>
-                  ) : (
-                    <p>La unidad todavía no reporta su ubicación.</p>
-                  )}
-              </div>
-                  
-                  {(unidad.avisos ?? []).length > 0 && (
-                    <div className={styles.avisoIncidencia} role="alert">
-                      <strong>Posible retraso en tu ruta</strong>
-                      <ul>
-                        {unidad.avisos.map((aviso, indice) => (
-                          <li key={`${aviso.tipo}-${aviso.fechaHora ?? indice}`}>
-                            {aviso.tipo}
-                            {aviso.fechaHora &&
-                              ` (reportado a las ${formatearHora(aviso.fechaHora)})`}
-                          </li>
-                        ))}
-                      </ul>
+                    <h3>{unidad.rutaNombre}</h3>
+
+                    <p>Unidad {unidad.numeroEconomico}</p>
+
+                    <div className={styles.ultimaUbicacion}>
+                      {tienePosicion ? (
+                        <>
+                          <p>
+                            Última ubicación: {formatearHora(unidad.fechaHora)}
+                          </p>
+
+                          <span>
+                            {textoAntiguedad(unidad.minutosSinActualizar)}
+                          </span>
+                        </>
+                      ) : (
+                        <p>La unidad todavía no reporta su ubicación.</p>
+                      )}
+                    </div>
+                  </div>
+
+                  {((unidad.avisos ?? []).length > 0 ||
+                    (tienePosicion && unidad.desactualizada)) && (
+                    <div className={styles.avisoIncidencia}>
+                      {(unidad.avisos ?? []).length > 0 && (
+                        <>
+                          <strong>Posible retraso en tu ruta</strong>
+
+                          <ul>
+                            {unidad.avisos.map((aviso, indice) => (
+                              <li
+                                key={`${aviso.tipo}-${aviso.fechaHora ?? indice}`}
+                              >
+                                {aviso.tipo}
+
+                                {aviso.fechaHora &&
+                                  ` · Reportado a las ${formatearHora(aviso.fechaHora)}`}
+                              </li>
+                            ))}
+                          </ul>
+                        </>
+                      )}
 
                       {tienePosicion && unidad.desactualizada && (
-                    <p className={styles.noActualizada} role="status">
-                      Ubicación no actualizada: el camión lleva más de{" "}
-                      {seguimiento.minutosParaDesactualizada} minutos sin
-                      reportar.
-                    </p>
-                  )}
+                        <p className={styles.noActualizada} role="status">
+                          <strong>Ubicación no actualizada</strong>
+
+                          <span>
+                            La unidad lleva más de{" "}
+                            {seguimiento.minutosParaDesactualizada} minutos sin
+                            reportar.
+                          </span>
+                        </p>
+                      )}
                     </div>
                   )}
                 </div>
-
                 <MapaRecorrido
                   unidad={unidad}
                   geometria={unidad.geometria}

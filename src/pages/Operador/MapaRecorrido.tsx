@@ -362,7 +362,6 @@ function MapaRecorrido({
     };
   }, []);
 
-  // Actualizar cuando llegan nuevas coordenadas GPS
   useEffect(() => {
     datos.current = {
       planeada: puntosPlaneados,
@@ -406,7 +405,9 @@ function MapaRecorrido({
         )}
 
         <li>
-          <span aria-hidden="true">🚛</span> Unidad
+          <span aria-hidden="true">
+            <img className={styles.imagenMarcador} src={imagenCamion} alt="Camión" />
+            </span> Unidad
         </li>
       </ul>
     </div>

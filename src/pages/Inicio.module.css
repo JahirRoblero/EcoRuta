@@ -158,3 +158,181 @@
   font-family: "Montserrat";
   font-size: 20px;
 }
+
+/* Franja animada EcoRuta */
+
+.franjaAnimada {
+  width: 100%;
+  overflow: hidden;
+  background-color: #9d2449;
+  color: #ffffff;
+  padding: 16px 0;
+  margin: 20px 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.textoAnimado {
+  font-family: "Montserrat", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  white-space: nowrap;
+  margin: 0 50px;
+}
+
+.separadorAnimado {
+  font-size: 19px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+@media (max-width: 600px) {
+  .franjaAnimada {
+    padding: 12px 0;
+  }
+
+  .textoAnimado {
+    font-size: 12px;
+    margin: 0 25px;
+    letter-spacing: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .franjaAnimada :global(.rfm-marquee) {
+    animation-play-state: paused !important;
+  }
+}
+
+.encabezadoReportes {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 30px;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  box-sizing: border-box;
+}
+
+.tituloReportes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: "Montserrat", sans-serif;
+}
+
+.tituloReportes span {
+  color: #9d2449;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.tituloReportes h2 {
+  color: #9d2449;
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  font-family: "Times New Roman";
+  margin: 0;
+}
+
+.tituloReportes p {
+  color: #777777;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.accionesReportes {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.controlesReportes {
+  display: flex;
+  gap: 8px;
+}
+
+.controlesReportes button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  color: #9d2449;
+  border: 1px solid #dddddd;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.controlesReportes button:hover {
+  background-color: #9d2449;
+  border-color: #9d2449;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.realizarReporte {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #9d2449;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.realizarReporte:hover {
+  background-color: #7c1c39;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(157, 36, 73, 0.18);
+}
+
+.realizarReporte:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 600px) {
+  .encabezadoReportes {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .tituloReportes h2 {
+    font-size: 24px;
+  }
+
+  .tituloReportes p {
+    font-size: 12px;
+  }
+
+  .accionesReportes {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .controlesReportes button {
+    display: flex;
+    width: 36px;
+    height: 36px;
+  }
+
+  .realizarReporte {
+    font-size: 12px;
+    padding: 11px 15px;
+  }
+}
