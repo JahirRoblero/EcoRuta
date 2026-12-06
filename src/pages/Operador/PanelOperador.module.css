@@ -464,3 +464,20 @@
   width: 60px;
   height: auto;
 }
+.marcadorUnidad { cursor: pointer; }
+.popupUnidad {
+  font-family: "Montserrat", sans-serif;
+  color: #333;
+  min-width: 190px;
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+.popupUnidad h3 {
+  color: #9d2449;
+  font-size: 0.95rem;
+  margin: 0 12px 10px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #b38e5d;
+}
+.popupUnidad p { font-size: 0.78rem; margin: 6px 0; }
+.popupUnidad strong { font-weight: 600; }

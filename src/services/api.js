@@ -247,3 +247,14 @@ export function enviarMensajeEcoBot(mensaje, historial = [], opciones = {}) {
     ...opciones,
   });
 }
+
+export function actualizarDatosPrivados(datos) {
+  return apiFetch("/api/auth/privado", {
+    method: "PUT",
+    body: JSON.stringify(datos),
+  });
+}
+
+export function obtenerColoniasPerfil() {
+  return apiFetch("/api/auth/perfil/colonias");
+}
