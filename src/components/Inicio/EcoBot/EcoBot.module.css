@@ -8,6 +8,9 @@
   align-items: flex-end;
   gap: 12px;
   font-family: "Montserrat", Arial, sans-serif;
+  --ecobot-guinda: #9d2449;
+  --ecobot-guinda-oscuro: #7d1c39;
+  --ecobot-dorado: #b38e5d;
 }
 
 .lanzador {
@@ -16,21 +19,22 @@
   gap: 10px;
   border: 0;
   border-radius: 100px;
-  background: #146447;
+  background: var(--ecobot-guinda);
   color: #fff;
   padding: 15px 20px;
   font: inherit;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 8px 28px rgba(12, 54, 37, 0.28);
+  box-shadow: 0 8px 28px rgba(91, 21, 45, 0.28);
   transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.lanzador:hover { background: #105039; transform: translateY(-2px); }
+.lanzador:hover { background: var(--ecobot-guinda-oscuro); transform: translateY(-2px); }
 .lanzador:focus-visible, .cerrar:focus-visible, .enviar:focus-visible,
-.sugerencias button:focus-visible { outline: 3px solid #ffce6b; outline-offset: 3px; }
+.sugerencias button:focus-visible { outline: 3px solid var(--ecobot-dorado); outline-offset: 3px; }
 .iconoCerrar { font-size: 28px; line-height: 28px; font-weight: 400; }
+.iconoLanzador { width: 28px; height: 28px; object-fit: contain; flex-shrink: 0; }
 .etiqueta { white-space: nowrap; }
 
 .ventana {
@@ -41,14 +45,15 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: 20px;
-  border: 1px solid #dbe7e0;
+  border: 1px solid #ead5de;
   background: #fff;
-  color: #21372d;
-  box-shadow: 0 18px 55px rgba(0, 30, 18, 0.22);
+  color: #30232a;
+  box-shadow: 0 18px 55px rgba(74, 17, 39, 0.22);
 }
 
 .cabecera {
-  background: linear-gradient(120deg, #11533c, #217c5c);
+  background: var(--ecobot-guinda);
+  border-bottom: 3px solid var(--ecobot-dorado);
   color: #fff;
   padding: 16px;
   display: flex;
@@ -66,12 +71,11 @@
   border-radius: 50%;
   background: rgba(255,255,255,0.19);
   border: 1px solid rgba(255,255,255,0.3);
-  font-size: 21px;
-  font-weight: 800;
   flex-shrink: 0;
 }
+.iconoBote { width: 27px; height: 33px; object-fit: contain; }
 .identidad h2 { color: #fff; margin: 0 0 3px; font-size: 17px; }
-.identidad p { color: #e3f7eb; margin: 0; font-size: 11px; }
+.identidad p { color: #f9dfe9; margin: 0; font-size: 11px; }
 .cerrar {
   color: #fff;
   background: transparent;
@@ -87,7 +91,7 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: #f6faf7;
+  background: #fff8fa;
   padding: 16px 12px;
   display: flex;
   flex-direction: column;
@@ -105,26 +109,27 @@
 .burbujaAsistente {
   align-self: flex-start;
   background: #fff;
-  border: 1px solid #e1e9e2;
+  border: 1px solid #f0dee5;
   border-bottom-left-radius: 4px;
 }
 .burbujaUsuario {
   align-self: flex-end;
-  background: #d8eee1;
+  background: #f4dce5;
+  color: #581b34;
   border-bottom-right-radius: 4px;
 }
 .sugerencias { display: flex; flex-wrap: wrap; gap: 7px; }
 .sugerencias button {
-  border: 1px solid #9bc8ae;
+  border: 1px solid #d6a2b5;
   border-radius: 18px;
   background: #fff;
-  color: #18573e;
+  color: var(--ecobot-guinda);
   padding: 8px 11px;
   font-size: 12px;
   cursor: pointer;
 }
-.sugerencias button:hover { background: #eaf5ee; }
-.escribiendo { color: #577063; font-size: 12px; margin: 0; }
+.sugerencias button:hover { background: #fbe8ef; }
+.escribiendo { color: #87566a; font-size: 12px; margin: 0; }
 .error {
   color: #9b2323;
   background: #fff0f0;
@@ -139,7 +144,7 @@
   gap: 8px;
   padding: 12px;
   background: #fff;
-  border-top: 1px solid #e5ede7;
+  border-top: 1px solid #f0dee5;
 }
 .formulario textarea {
   flex: 1;
@@ -147,15 +152,15 @@
   max-height: 110px;
   resize: vertical;
   border-radius: 12px;
-  border: 1px solid #cad9ce;
-  color: #203d2e;
+  border: 1px solid #d9b6c4;
+  color: #34242c;
   background: #fff;
   font: inherit;
   font-size: 13px;
   padding: 10px;
   outline: none;
 }
-.formulario textarea:focus { border-color: #1d8156; box-shadow: 0 0 0 2px #c5e8d5; }
+.formulario textarea:focus { border-color: var(--ecobot-guinda); box-shadow: 0 0 0 2px #f2d5e0; }
 .enviar {
   min-height: 42px;
   min-width: 42px;
@@ -164,13 +169,14 @@
   border: 0;
   border-radius: 12px;
   color: #fff;
-  background: #176d4b;
+  background: var(--ecobot-guinda);
   cursor: pointer;
 }
+.enviar:hover:not(:disabled) { background: var(--ecobot-guinda-oscuro); }
 .enviar:disabled { opacity: 0.45; cursor: not-allowed; }
 .aviso {
   background: #fff;
-  color: #64786a;
+  color: #82717b;
   font-size: 10px;
   line-height: 1.4;
   text-align: center;
