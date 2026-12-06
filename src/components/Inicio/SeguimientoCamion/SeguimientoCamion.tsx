@@ -8,6 +8,12 @@ interface Unidad {
   rutaNombre: string;
   geometria: string | null;
   numeroEconomico: string;
+  placaVehiculo: string;
+  marca: string | null;
+  modelo: string | null;
+  capacidadKg: number | null;
+  estadoVehiculo: string;
+  estado: string;
   latitud: number | null;
   longitud: number | null;
   fechaHora: string | null;
@@ -198,6 +204,7 @@ function SeguimientoCamion({ geometriaOFI }: MapaProps) {
                 </div>
 
                 <MapaRecorrido
+                  unidad={unidad}
                   geometria={unidad.geometria}
                   recorrido={unidad.recorrido ?? []}
                   posicionActual={

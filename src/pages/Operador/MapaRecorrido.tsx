@@ -111,7 +111,7 @@ function crearPopupUnidad(unidad: DatosUnidad | null): HTMLElement {
     ["Capacidad", unidad.capacidadKg == null ? null : `${unidad.capacidadKg} kg`],
     ["Estado de la unidad", unidad.estadoVehiculo?.replaceAll("_", " ")],
     ["Ruta", unidad.rutaNombre],
-    ["Estado del recorrido", unidad.estado.replaceAll("_", " ")],
+    ["Estado del recorrido", unidad.estado?.replaceAll("_", " ")],
   ];
 
   filas.forEach(([etiqueta, valor]) => {
@@ -387,7 +387,14 @@ function MapaRecorrido({
 
       <ul className={styles.leyenda}>
         <li>
-          <span className={styles.leyendaPlaneada} />
+          <svg
+            className={styles.leyendaPlaneada}
+            viewBox="0 0 24 32"
+            aria-hidden="true"
+          >
+            <path fill="#9d2449" d="M12 1a11 11 0 0 0-11 11c0 8 11 19 11 19s11-11 11-19A11 11 0 0 0 12 1Z" />
+            <circle cx="12" cy="12" r="4.5" fill="#fff" />
+          </svg>
           Ruta planeada (puntos)
         </li>
 
