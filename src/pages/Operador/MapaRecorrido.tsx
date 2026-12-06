@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
-
+import imagenCamion from "../../assets/img/camionOaxaca.png";
 import styles from "./PanelOperador.module.css";
 
 export type Coordenada = [number, number];
@@ -54,7 +54,7 @@ function trazoPlaneado(geometria: string | null): Coordenada[] {
   }
 }
 
-// Convertir el recorrido real a GeoJSON LineString
+
 function linea(coordenadas: Coordenada[]) {
   return {
     type: "Feature" as const,
@@ -70,7 +70,7 @@ function crearMarcadorUnidad(): HTMLElement {
   const elemento = document.createElement("div");
   elemento.className = styles.marcadorUnidad;
   elemento.title = "Ubicación de la unidad";
-  elemento.textContent = "🚛";
+  elemento.innerHTML = `<img src="${imagenCamion}" class="${styles.imagenMarcador}" alt="Camión" />`;
   return elemento;
 }
 
