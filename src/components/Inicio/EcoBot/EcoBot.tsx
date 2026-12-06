@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { enviarMensajeEcoBot } from "../../../services/api";
 import styles from "./EcoBot.module.css";
+import logoBote from "../../../assets/img/LogoEcorrutaBlanco.png";
 
 type Mensaje = {
   rol: "usuario" | "asistente";
@@ -99,7 +100,9 @@ export default function EcoBot() {
         >
           <header className={styles.cabecera}>
             <div className={styles.identidad}>
-              <div className={styles.avatar} aria-hidden="true">E</div>
+              <div className={styles.avatar} aria-hidden="true">
+                <img src={logoBote} alt="" className={styles.iconoBote} />
+              </div>
               <div>
                 <h2>EcoBot</h2>
                 <p>Asistente de EcoRuta Oaxaca</p>
@@ -210,13 +213,7 @@ export default function EcoBot() {
         {abierto ? (
           <span className={styles.iconoCerrar} aria-hidden="true">×</span>
         ) : (
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"
-            strokeLinejoin="round" aria-hidden="true">
-            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8A8.5 8.5 0 0 1 12.5 20a8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/>
-            <path d="M8.5 11.5h8" />
-            <path d="M8.5 14.5h5.5" />
-          </svg>
+          <img src={logoBote} alt="" className={styles.iconoLanzador} />
         )}
         {!abierto && <span className={styles.etiqueta}>Pregúntale a EcoBot</span>}
       </button>
