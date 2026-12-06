@@ -1,0 +1,200 @@
+.flotante {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+.lanzador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 100px;
+  background: #146447;
+  color: #fff;
+  padding: 15px 20px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(12, 54, 37, 0.28);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.lanzador:hover { background: #105039; transform: translateY(-2px); }
+.lanzador:focus-visible, .cerrar:focus-visible, .enviar:focus-visible,
+.sugerencias button:focus-visible { outline: 3px solid #ffce6b; outline-offset: 3px; }
+.iconoCerrar { font-size: 28px; line-height: 28px; font-weight: 400; }
+.etiqueta { white-space: nowrap; }
+
+.ventana {
+  width: min(390px, calc(100vw - 32px));
+  height: min(540px, calc(100dvh - 110px));
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid #dbe7e0;
+  background: #fff;
+  color: #21372d;
+  box-shadow: 0 18px 55px rgba(0, 30, 18, 0.22);
+}
+
+.cabecera {
+  background: linear-gradient(120deg, #11533c, #217c5c);
+  color: #fff;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.identidad { display: flex; gap: 11px; align-items: center; min-width: 0; }
+.avatar {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.19);
+  border: 1px solid rgba(255,255,255,0.3);
+  font-size: 21px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.identidad h2 { color: #fff; margin: 0 0 3px; font-size: 17px; }
+.identidad p { color: #e3f7eb; margin: 0; font-size: 11px; }
+.cerrar {
+  color: #fff;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mensajes {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #f6faf7;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.burbujaAsistente, .burbujaUsuario {
+  max-width: 88%;
+  padding: 11px 13px;
+  border-radius: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.burbujaAsistente {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid #e1e9e2;
+  border-bottom-left-radius: 4px;
+}
+.burbujaUsuario {
+  align-self: flex-end;
+  background: #d8eee1;
+  border-bottom-right-radius: 4px;
+}
+.sugerencias { display: flex; flex-wrap: wrap; gap: 7px; }
+.sugerencias button {
+  border: 1px solid #9bc8ae;
+  border-radius: 18px;
+  background: #fff;
+  color: #18573e;
+  padding: 8px 11px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.sugerencias button:hover { background: #eaf5ee; }
+.escribiendo { color: #577063; font-size: 12px; margin: 0; }
+.error {
+  color: #9b2323;
+  background: #fff0f0;
+  border-radius: 8px;
+  padding: 9px;
+  font-size: 12px;
+  margin: 0;
+}
+.formulario {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px;
+  background: #fff;
+  border-top: 1px solid #e5ede7;
+}
+.formulario textarea {
+  flex: 1;
+  min-width: 0;
+  max-height: 110px;
+  resize: vertical;
+  border-radius: 12px;
+  border: 1px solid #cad9ce;
+  color: #203d2e;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  padding: 10px;
+  outline: none;
+}
+.formulario textarea:focus { border-color: #1d8156; box-shadow: 0 0 0 2px #c5e8d5; }
+.enviar {
+  min-height: 42px;
+  min-width: 42px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  background: #176d4b;
+  cursor: pointer;
+}
+.enviar:disabled { opacity: 0.45; cursor: not-allowed; }
+.aviso {
+  background: #fff;
+  color: #64786a;
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
+  margin: 0;
+  padding: 0 12px 12px;
+}
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 520px) {
+  .flotante { right: 12px; bottom: 12px; }
+  .ventana { height: min(530px, calc(100dvh - 95px)); border-radius: 16px; }
+  .lanzador { padding: 13px; }
+  .etiqueta { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lanzador { transition: none; }
+}
