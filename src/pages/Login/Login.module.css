@@ -301,3 +301,42 @@
   font-size: 14px;
   font-weight: 600;
 }
+.contenedorContrasena {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.contenedorContrasena input {
+  width: 100%;
+  padding-right: 45px;
+}
+
+.botonVerContrasena {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.botonVerContrasena img {
+  width: 22px;
+  height: 22px;
+}
+
+.contenedorRecuperarContrasena {
+  text-align: end;
+  font-size: 15px;
+  text-decoration: none;
+  color: #8a1c1c;
+}
+
+.contenedorRecuperarContrasena a {
+  text-decoration: none;
+  color: #8a1c1c;
+}

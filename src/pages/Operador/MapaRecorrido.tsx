@@ -1,12 +1,24 @@
 import { useEffect, useMemo, useRef } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
-
+import imagenCamion from "../../assets/img/camionOaxaca.png";
 import styles from "./PanelOperador.module.css";
 
 export type Coordenada = [number, number];
 
+interface DatosUnidad {
+  placaVehiculo: string;
+  numeroEconomico: string;
+  marca?: string | null;
+  modelo?: string | null;
+  capacidadKg?: number | null;
+  estadoVehiculo?: string | null;
+  rutaNombre: string;
+  estado: string;
+}
+
 interface MapaRecorridoProps {
+  unidad?: DatosUnidad | null;
   geometria: string | null;
   recorrido: Coordenada[];
   posicionActual: Coordenada | null;
@@ -54,7 +66,7 @@ function trazoPlaneado(geometria: string | null): Coordenada[] {
   }
 }
 
-// Convertir el recorrido real a GeoJSON LineString
+
 function linea(coordenadas: Coordenada[]) {
   return {
     type: "Feature" as const,
@@ -70,8 +82,46 @@ function crearMarcadorUnidad(): HTMLElement {
   const elemento = document.createElement("div");
   elemento.className = styles.marcadorUnidad;
   elemento.title = "Ubicación de la unidad";
-  elemento.textContent = "🚛";
+  const imagen = document.createElement("img");
+  imagen.src = imagenCamion;
+  imagen.className = styles.imagenMarcador;
+  imagen.alt = "Camión";
+  imagen.draggable = false;
+  elemento.appendChild(imagen);
   return elemento;
+}
+
+function crearPopupUnidad(unidad: DatosUnidad | null): HTMLElement {
+  const contenido = document.createElement("div");
+  contenido.className = styles.popupUnidad;
+  const titulo = document.createElement("h3");
+  titulo.textContent = "Información de la unidad";
+  contenido.appendChild(titulo);
+
+  if (!unidad) {
+    contenido.append("Información no disponible");
+    return contenido;
+  }
+
+  const filas = [
+    ["Número económico", unidad.numeroEconomico],
+    ["Placa", unidad.placaVehiculo],
+    ["Marca", unidad.marca],
+    ["Modelo", unidad.modelo],
+    ["Capacidad", unidad.capacidadKg == null ? null : `${unidad.capacidadKg} kg`],
+    ["Estado de la unidad", unidad.estadoVehiculo?.replaceAll("_", " ")],
+    ["Ruta", unidad.rutaNombre],
+    ["Estado del recorrido", unidad.estado?.replaceAll("_", " ")],
+  ];
+
+  filas.forEach(([etiqueta, valor]) => {
+    const fila = document.createElement("p");
+    const nombre = document.createElement("strong");
+    nombre.textContent = `${etiqueta}: `;
+    fila.append(nombre, valor || "No disponible");
+    contenido.appendChild(fila);
+  });
+  return contenido;
 }
 
 function MapaRecorrido({
@@ -80,12 +130,19 @@ function MapaRecorrido({
   posicionActual,
   seguir,
   mostrarRecorrido = true,
+  unidad = null,
 }: MapaRecorridoProps) {
-  const contenedor = useRef<HTMLDivElemenst | null>(null);
+  const contenedor = useRef<HTMLDivElement | null>(null);
   const mapa = useRef<mapboxgl.Map | null>(null);
 
   // Marcador de la ubicación actual del camión
   const marcador = useRef<mapboxgl.Marker | null>(null);
+  const unidadActual = useRef<DatosUnidad | null>(unidad);
+
+  useEffect(() => {
+    unidadActual.current = unidad;
+    marcador.current?.getPopup()?.setDOMContent(crearPopupUnidad(unidad));
+  }, [unidad]);
 
   // Marcadores de los puntos de la ruta planeada
   const marcadoresPlaneados = useRef<mapboxgl.Marker[]>([]);
@@ -180,8 +237,14 @@ function MapaRecorrido({
       if (!marcador.current) {
         marcador.current = new mapboxgl.Marker({
           element: crearMarcadorUnidad(),
+          anchor: "center",
         })
           .setLngLat(actual)
+          .setPopup(new mapboxgl.Popup({
+            offset: 30,
+            maxWidth: "300px",
+            closeButton: true,
+          }).setDOMContent(crearPopupUnidad(unidadActual.current)))
           .addTo(instancia);
       } else {
         marcador.current.setLngLat(actual);
@@ -288,7 +351,6 @@ function MapaRecorrido({
     };
   }, []);
 
-  // Actualizar cuando llegan nuevas coordenadas GPS
   useEffect(() => {
     datos.current = {
       planeada: puntosPlaneados,
@@ -307,7 +369,14 @@ function MapaRecorrido({
 
       <ul className={styles.leyenda}>
         <li>
-          <span className={styles.leyendaPlaneada} />
+          <svg
+            className={styles.leyendaPlaneada}
+            viewBox="0 0 24 32"
+            aria-hidden="true"
+          >
+            <path fill="#9d2449" d="M12 1a11 11 0 0 0-11 11c0 8 11 19 11 19s11-11 11-19A11 11 0 0 0 12 1Z" />
+            <circle cx="12" cy="12" r="4.5" fill="#fff" />
+          </svg>
           Ruta planeada (puntos)
         </li>
 
@@ -319,7 +388,9 @@ function MapaRecorrido({
         )}
 
         <li>
-          <span aria-hidden="true">🚛</span> Unidad
+          <span aria-hidden="true">
+            <img className={styles.imagenMarcador} src={imagenCamion} alt="Camión" />
+            </span> Unidad
         </li>
       </ul>
     </div>

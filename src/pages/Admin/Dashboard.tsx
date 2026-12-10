@@ -1,5 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import {
+  animate,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from "motion/react";
+import type { Variants } from "motion/react";
 import styles from "./Dashboard.module.css";
 import Icono from "./IconosInicio";
 import type { NombreIcono } from "./IconosInicio";
@@ -48,6 +56,32 @@ const ACCESOS: { ruta: string; etiqueta: string; icono: NombreIcono }[] = [
 
 const RADIO = 42;
 const CIRCUNFERENCIA = 2 * Math.PI * RADIO;
+
+const FRANJA: Variants = {
+  oculto: {},
+  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.1 } },
+};
+
+const CELDA: Variants = {
+  oculto: { opacity: 0, y: 10 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: "easeOut" } },
+};
+
+function Contador({ valor }: { valor: number }) {
+  const reducido = useReducedMotion();
+  const cuenta = useMotionValue(0);
+  const texto = useTransform(cuenta, (v) => Math.round(v));
+
+  useEffect(() => {
+    const control = animate(cuenta, valor, {
+      duration: reducido ? 0 : 0.9,
+      ease: "easeOut",
+    });
+    return () => control.stop();
+  }, [cuenta, valor, reducido]);
+
+  return <motion.span>{texto}</motion.span>;
+}
 
 function mensajeDeError(error: unknown): string {
   const estado = (error as { status?: number } | null)?.status;
@@ -169,14 +203,16 @@ function GraficaReportes({ conteos }: { conteos: Record<string, number> }) {
           {segmentos
             .filter((s) => s.largo > 0)
             .map((s) => (
-              <circle
+              <motion.circle
                 key={s.clave}
                 cx="55"
                 cy="55"
                 r={RADIO}
                 stroke={s.color}
-                strokeDasharray={`${s.largo} ${CIRCUNFERENCIA}`}
                 strokeDashoffset={-s.inicio}
+                initial={{ strokeDasharray: `0 ${CIRCUNFERENCIA}` }}
+                animate={{ strokeDasharray: `${s.largo} ${CIRCUNFERENCIA}` }}
+                transition={{ duration: 0.8, ease: "easeOut", delay: 0.25 }}
               />
             ))}
         </g>
@@ -243,7 +279,12 @@ export default function Dashboard() {
 
   return (
     <div className={styles.pagina}>
-      <header className={styles.hero}>
+      <motion.header
+        className={styles.hero}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: "easeOut" }}
+      >
         <div className={styles.heroContenido}>
           <div>
             <h1>{saludo()}, administrador</h1>
@@ -263,13 +304,23 @@ export default function Dashboard() {
               onClick={actualizar}
               disabled={cargando}
             >
-              <Icono nombre="actualizar" tamano={17} />
+              <motion.span
+                className={styles.iconoActualizar}
+                animate={{ rotate: cargando ? 360 : 0 }}
+                transition={
+                  cargando
+                    ? { repeat: Infinity, duration: 0.9, ease: "linear" }
+                    : { duration: 0 }
+                }
+              >
+                <Icono nombre="actualizar" tamano={17} />
+              </motion.span>
               {cargando ? "Actualizando..." : "Actualizar"}
             </button>
           </div>
         </div>
         <GrecaInicio />
-      </header>
+      </motion.header>
 
       {cargando && !datos && (
         <p className={styles.estado}>Cargando estadísticas...</p>
@@ -290,10 +341,17 @@ export default function Dashboard() {
 
       {datos && (
         <>
-          <section className={styles.datos} aria-label="Resumen del sistema">
+          <motion.section
+            className={styles.datos}
+            aria-label="Resumen del sistema"
+            variants={FRANJA}
+            initial="oculto"
+            animate="visible"
+          >
             {fila.map((dato) => (
-              <article
+              <motion.article
                 key={dato.etiqueta}
+                variants={CELDA}
                 className={`${styles.dato} ${
                   dato.tono === "alerta"
                     ? styles.tonoAlerta
@@ -303,18 +361,23 @@ export default function Dashboard() {
                 }`}
               >
                 <span className={styles.datoValor}>
-                  {dato.valor}
+                  <Contador valor={dato.valor} />
                   {dato.sufijo && (
                     <span className={styles.datoSufijo}>{dato.sufijo}</span>
                   )}
                 </span>
                 <span className={styles.datoEtiqueta}>{dato.etiqueta}</span>
                 <span className={styles.datoDetalle}>{dato.detalle}</span>
-              </article>
+              </motion.article>
             ))}
-          </section>
+          </motion.section>
 
-          <div className={styles.paneles}>
+          <motion.div
+            className={styles.paneles}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: "easeOut", delay: 0.3 }}
+          >
             <section className={styles.panel}>
               <h2 className={styles.panelTitulo}>Reportes por estado</h2>
               <GraficaReportes conteos={datos.reportesPorEstado} />
@@ -335,7 +398,7 @@ export default function Dashboard() {
                 ))}
               </nav>
             </section>
-          </div>
+          </motion.div>
         </>
       )}
     </div>

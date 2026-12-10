@@ -4,10 +4,16 @@ import BarraLateral from "../components/Inicio/BarraLateral/BarraLateral";
 import Mapa from "../components/Inicio/Mapa/Mapa";
 import InformacionRuta from "../components/Inicio/InformacionRuta/InformacionRuta";
 import Footer from "../components/Inicio/Footer/Footer";
+import EcoBot from "../components/Inicio/EcoBot/EcoBot";
 import QuejasRapidas from "../components/Inicio/QuejasRapidas/QuejasRapidas";
 import SeguimientoCamion from "../components/Inicio/SeguimientoCamion/SeguimientoCamion";
 import menorque from "../assets/img/menorque.svg";
 import mayorque from "../assets/img/mayorque.svg";
+import MarqueeImport from "react-fast-marquee";
+import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
+const Marquee =
+  (MarqueeImport as unknown as { default?: typeof MarqueeImport }).default ??
+  MarqueeImport;
 import { obtenerReportesRecientes } from "../services/api";
 import stylesInicio from "./Inicio.module.css";
 import { obtenerMiRuta } from "../services/api";
@@ -110,6 +116,19 @@ function Inicio() {
         </div>
 
         <InformacionRuta ruta={rutaActual?.nombre ?? "SIN RUTA"} />
+        <div className={stylesInicio.franjaAnimada} aria-hidden="true">
+          <Marquee
+            speed={45}
+            direction="left"
+            gradient={false}
+            autoFill={true}
+            pauseOnHover={true}
+          >
+            <span className={stylesInicio.textoAnimado}>ECORRUTA</span>
+
+            <span className={stylesInicio.separadorAnimado}>✦</span>
+          </Marquee>
+        </div>
         {rutaActual && (
           <div className={stylesInicio.rutaAsignada}>
             <p>
@@ -124,47 +143,52 @@ function Inicio() {
 
           {errorRuta && <p role="alert">{errorRuta}</p>}
 
-          {!cargandoRuta && !errorRuta && !estaEnRecorrido &&rutaActual && (
+          {!cargandoRuta && !errorRuta && !estaEnRecorrido && rutaActual && (
             <Mapa geometria={rutaActual.geometria} />
           )}
         </div>
 
-       
-          <SeguimientoCamion geometriaOFI={setEstaEnRecorrido} />
-       
+        <SeguimientoCamion geometriaOFI={setEstaEnRecorrido} />
 
         <section className={stylesInicio.seccionReportes}>
           <div className={stylesInicio.encabezadoReportes}>
-            <h2>Reportes recientes de los vecinos</h2>
+            <div className={stylesInicio.tituloReportes}>
+            
+              <h2>Reportes recientes</h2>
 
-            {reportes.length > 0 && (
-              <div className={stylesInicio.controlesReportes}>
-                <button
-                  type="button"
-                  onClick={() => desplazarReportes(-1)}
-                  aria-label="Ver reportes anteriores"
-                  disabled={reportes.length === 0}
-                >
-                  <img src={menorque} alt="Anterior" />
-                </button>
+              <p>Conoce lo que sucede en tu comunidad.</p>
+            </div>
 
-                <button
-                  type="button"
-                  onClick={() => desplazarReportes(1)}
-                  aria-label="Ver reportes siguientes"
-                  disabled={reportes.length === 0}
-                >
-                  <img src={mayorque} alt="Siguiente" />
-                </button>
-              </div>
-            )}
-            <button
-              type="button"
-              className={stylesInicio.realizarReporte}
-              onClick={() => (window.location.href = "/crear-reportes")}
-            >
-              Realizar un reporte
-            </button>
+            <div className={stylesInicio.accionesReportes}>
+              {reportes.length > 0 && (
+                <div className={stylesInicio.controlesReportes}>
+                  <button
+                    type="button"
+                    onClick={() => desplazarReportes(-1)}
+                    aria-label="Ver reportes anteriores"
+                  >
+                    <ChevronLeft size={22} />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => desplazarReportes(1)}
+                    aria-label="Ver reportes siguientes"
+                  >
+                    <ChevronRight size={22} />
+                  </button>
+                </div>
+              )}
+
+              <button
+                type="button"
+                className={stylesInicio.realizarReporte}
+                onClick={() => (window.location.href = "/crear-reportes")}
+              >
+                <Plus size={20} />
+                Realizar un reporte
+              </button>
+            </div>
           </div>
 
           {cargandoReportes && <p>Cargando reportes...</p>}
@@ -214,6 +238,7 @@ function Inicio() {
       )}
 
       <Footer />
+      <EcoBot />
 
       <BarraLateral
         estaAbierto={estaAbierto}

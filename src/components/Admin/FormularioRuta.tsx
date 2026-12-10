@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import type { FormEvent } from "react";
+import { motion } from "motion/react";
 import styles from "./FormularioRuta.module.css";
 
 export interface ColoniaOpcion {
@@ -129,14 +130,24 @@ export default function FormularioRuta({
   };
 
   return (
-    <div className={styles.fondo}>
-      <form
+    <motion.div
+      className={styles.fondo}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.18 }}
+    >
+      <motion.form
         className={styles.modal}
         role="dialog"
         aria-modal="true"
         aria-labelledby="titulo-form-ruta"
         onSubmit={enviar}
         noValidate
+        initial={{ opacity: 0, scale: 0.96, y: 10 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 10 }}
+        transition={{ duration: 0.22, ease: "easeOut" }}
       >
         <h2 id="titulo-form-ruta" className={styles.titulo}>
           {modo === "crear" ? "Nueva ruta" : "Editar ruta"}
@@ -240,7 +251,7 @@ export default function FormularioRuta({
             {guardando ? "Guardando..." : "Guardar"}
           </button>
         </div>
-      </form>
-    </div>
+      </motion.form>
+    </motion.div>
   );
 }

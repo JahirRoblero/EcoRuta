@@ -1,7 +1,7 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
 export async function apiFetch(ruta, opciones = {}) {
-  const { requiereAuth = true, headers = {}, ...configuracion } = opciones;
+  const { requiereAuth = true, headers = {}, tipoRespuesta = "json", ...configuracion } = opciones;
 
   const token = localStorage.getItem("token");
 
@@ -49,6 +49,10 @@ export async function apiFetch(ruta, opciones = {}) {
 
   if (respuesta.status === 204) {
     return null;
+  }
+
+  if (tipoRespuesta === "texto") {
+    return respuesta.text();
   }
 
   return respuesta.json();
@@ -137,9 +141,22 @@ export function enviarCodigoVerificacion(correo) {
   });
 }
 
-// ------------------------------------------------------------
-// Operador (rol CONDUCTOR)
-// ------------------------------------------------------------
+export function enviarCodigoRecuperacion(correo) {
+  return apiFetch("/api/auth/recuperar/enviar-codigo", {
+    method: "POST",
+    requiereAuth: false,
+    body: JSON.stringify({ correo }),
+  });
+}
+
+export function verificarCodigoRecuperacion(correo, codigoVerificacion) {
+  return apiFetch("/api/auth/recuperar/verificar-codigo", {
+    method: "POST",
+    requiereAuth: false,
+    body: JSON.stringify({ correo, codigoVerificacion }),
+  });
+}
+
 
 export function obtenerEjecucionesOperador(fecha) {
   const consulta = fecha ? `?fecha=${encodeURIComponent(fecha)}` : "";
@@ -211,4 +228,33 @@ export function asignarRecorrido(datos) {
     method: "POST",
     body: JSON.stringify(datos),
   });
+}
+
+export function actualizarContrasena(nuevaContrasena, token) {
+  return apiFetch("/api/recuperacion/actualizar-contrasena", {
+    method: "POST",
+    requiereAuth: false,
+    tipoRespuesta: "texto",
+    body: JSON.stringify({ nuevaContrasena, token }),
+  });
+}
+
+// El JWT se adjunta automáticamente por apiFetch. Nunca enviar una API key de Gemini desde React.
+export function enviarMensajeEcoBot(mensaje, historial = [], opciones = {}) {
+  return apiFetch("/api/chat/mensaje", {
+    method: "POST",
+    body: JSON.stringify({ mensaje, historial }),
+    ...opciones,
+  });
+}
+
+export function actualizarDatosPrivados(datos) {
+  return apiFetch("/api/auth/privado", {
+    method: "PUT",
+    body: JSON.stringify(datos),
+  });
+}
+
+export function obtenerColoniasPerfil() {
+  return apiFetch("/api/auth/perfil/colonias");
 }

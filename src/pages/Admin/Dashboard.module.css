@@ -242,12 +242,24 @@
   text-decoration: none;
   transition:
     background-color 0.2s ease,
-    border-color 0.2s ease;
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .acceso:hover {
   border-color: #9d2449;
   background-color: #f7e9ee;
+  transform: translateX(4px);
+}
+
+.iconoActualizar {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acceso:hover {
+    transform: none;
+  }
 }
 
 .acceso:focus-visible,

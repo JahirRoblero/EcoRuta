@@ -1,53 +1,49 @@
 .seccion {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-
+  gap: 18px;
   width: 100%;
-  max-width: 1250px;
+  max-width: 1050px;
   margin: 0 auto;
   padding: 0 16px;
-
   box-sizing: border-box;
   font-family: "Montserrat", sans-serif;
 }
 
+/* Información de la colonia */
+
 .encabezado p {
-  margin: 4px 0 0;
-  color: #555;
-  font-size: 0.9rem;
+  margin: 0;
+  padding: 8px 0;
+  color: #777;
+  font-size: 0.85rem;
   text-align: center;
 }
 
-.aviso {
-  margin: 0;
-  padding: 12px 14px;
-  border-radius: 6px;
-  background-color: #fff4d6;
-  color: #7a5a00;
-}
+/* Unidades */
 
 .unidades {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
 }
 
 .unidad {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 16px;
-  padding: 16px;
-  border-radius: 10px;
-  background: white;
+  gap: 20px;
+  padding: 8px 0 16px;
+  min-width: 0;
 }
+
+/* Información superior al mapa */
 
 .datosUnidad {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
+  justify-content: center;
   width: 100%;
-  gap: 16px;
 }
 
 .datosUnidad > div {
@@ -60,104 +56,226 @@
   margin: 0;
 }
 
-.enRecorrido {
-  align-self:center;
-  border: none;
-  border-radius: 12px;
-  color: #1e5e2f;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.noActualizada {
-  color: #bd0900;
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-.sinRecorrido {
-  padding: 16px;
-  border-radius: 10px;
-  background: white;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-}
-
-.sinRecorrido p {
-  margin: 0 0 10px;
-}
-
-.mensajeSinRecorrido {
-  font-weight: 700;
-  color: #ff004c;
-}
-
-.horarios {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.95rem;
-}
-
-.horarios th,
-.horarios td {
-  padding: 8px 10px;
-  text-align: left;
-  border-bottom: 1px solid #eee;
-}
-
-.horarios th {
-  color: #666;
-  font-weight: 600;
-}
-
-.hoy {
-  background-color: #fbeef2;
-  font-weight: 700;
-}
+/* Ruta asignada */
 
 .rutaCorrecta {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  padding: 12px;
-  border-right: 1px solid #bbb;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 24px;
+  text-align: center;
 }
+
+.rutaCorrecta h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #222;
+}
+
+.rutaCorrecta p {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: #444;
+}
+
+/* Estado del recorrido */
+
+.enRecorrido {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 3px;
+  color: #1e5e2f;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.enRecorrido::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background-color: #1e5e2f;
+  border-radius: 50%;
+}
+
+/* Última ubicación */
+
+.ultimaUbicacion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-top: 8px;
+}
+
+.ultimaUbicacion p {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.ultimaUbicacion span {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+/* Incidencias */
+
+.avisoIncidencia {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 16px 24px;
+  border-left: 1px solid #dedede;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.avisoIncidencia strong {
+  color: #9d2449;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.avisoIncidencia ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.avisoIncidencia li {
+  line-height: 1.6;
+}
+
+/* Ubicación desactualizada */
+
+.noActualizada {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px !important;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #777;
+}
+
+.noActualizada strong {
+  color: #bd302b;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Avisos generales */
+
+.aviso {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid #b58a34;
+  background-color: #faf6ed;
+  color: #80601d;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* Sin recorrido activo */
+
+.sinRecorrido {
+  padding: 20px 0;
+  border-top: 1px solid #e5e5e5;
+  overflow-x: auto;
+}
+
+.sinRecorrido p {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.sinRecorrido .mensajeSinRecorrido {
+  color: #9d2449;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Tabla de horarios */
+
+.horarios {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  color: #444;
+}
+
+.horarios th,
+.horarios td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid #ececec;
+}
+
+.horarios th {
+  color: #9d2449;
+  font-weight: 600;
+  background-color: #faf7f8;
+}
+
+.horarios tbody tr:hover {
+  background-color: #fafafa;
+}
+
+.horarios tbody .hoy {
+  background-color: #f8edf1;
+  color: #9d2449;
+  font-weight: 600;
+}
+
+/* Dispositivos móviles */
+
 @media (max-width: 760px) {
+  .seccion {
+    padding: 0 12px;
+    gap: 12px;
+  }
+
   .datosUnidad {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .avisoIncidencia {
-    align-items: center;
-    border-top: 1px solid #bbb;
-text-align: center;
+  .rutaCorrecta {
+    padding: 12px 8px;
   }
 
-  .rutaCorrecta{
-    border-right: none;
-    text-align: center;
+  .rutaCorrecta h3 {
+    font-size: 1.1rem;
   }
+
+  .avisoIncidencia {
+    border-left: none;
+    border-top: 1px solid #dedede;
+    padding: 16px 8px;
+    margin-top: 8px;
+  }
+
   .unidad {
-    padding: 12px;
+    gap: 15px;
+  }
+
+  .encabezado p {
+    font-size: 0.75rem;
   }
 
   .horarios {
-    font-size: 0.85rem;
+    font-size: 0.75rem;
+    min-width: 460px;
   }
-}
-.avisoIncidencia {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 3px;
-  padding: 12px;
-  border-radius: 6px;
-  color: #bd0900;
-  font-size: 0.9rem;
-}
-.avisoIncidencia ul {
-  padding: 0;
-  list-style: none;
+
+  .horarios th,
+  .horarios td {
+    padding: 12px 8px;
+  }
 }
