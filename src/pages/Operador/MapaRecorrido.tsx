@@ -91,18 +91,13 @@ function MapaRecorrido({
   const marcadoresPlaneados = useRef<mapboxgl.Marker[]>([]);
 
   // Última geometría planeada que se dibujó
-  const geometriaPlaneadaDibujada = useRef<Coordenada[] | null>(
-    null
-  );
+  const geometriaPlaneadaDibujada = useRef<Coordenada[] | null>(null);
 
   const listo = useRef(false);
   const encuadrado = useRef(false);
 
   // Evitar recalcular la ruta planeada en cada actualización GPS
-  const puntosPlaneados = useMemo(
-    () => trazoPlaneado(geometria),
-    [geometria]
-  );
+  const puntosPlaneados = useMemo(() => trazoPlaneado(geometria), [geometria]);
 
   const datos = useRef<Datos>({
     planeada: [],
@@ -115,7 +110,7 @@ function MapaRecorrido({
   // Dibujar los pines de la ruta planeada
   const dibujarPuntosPlaneados = (
     instancia: mapboxgl.Map,
-    coordenadas: Coordenada[]
+    coordenadas: Coordenada[],
   ) => {
     // Eliminar los marcadores anteriores
     marcadoresPlaneados.current.forEach((marcador) => {
@@ -133,7 +128,7 @@ function MapaRecorrido({
         .setPopup(
           new mapboxgl.Popup({
             offset: 25,
-          }).setText(`Punto de referencia ${indice + 1}`)
+          }).setText(`Punto de referencia ${indice + 1}`),
         )
         .addTo(instancia);
 
@@ -165,9 +160,9 @@ function MapaRecorrido({
     }
 
     // Actualizar el recorrido real como LineString
-    const fuenteReal = instancia.getSource(
-      "recorrido-real"
-    ) as mapboxgl.GeoJSONSource | undefined;
+    const fuenteReal = instancia.getSource("recorrido-real") as
+      | mapboxgl.GeoJSONSource
+      | undefined;
 
     fuenteReal?.setData(linea(puntosReales));
 
@@ -176,7 +171,7 @@ function MapaRecorrido({
       instancia.setLayoutProperty(
         "recorrido-real",
         "visibility",
-        visible ? "visible" : "none"
+        visible ? "visible" : "none",
       );
     }
 
@@ -205,10 +200,7 @@ function MapaRecorrido({
       ];
 
       if (todos.length > 0) {
-        const limites = new mapboxgl.LngLatBounds(
-          todos[0],
-          todos[0]
-        );
+        const limites = new mapboxgl.LngLatBounds(todos[0], todos[0]);
 
         todos.forEach((punto) => {
           limites.extend(punto);
@@ -245,10 +237,7 @@ function MapaRecorrido({
 
     mapa.current = instancia;
 
-    instancia.addControl(
-      new mapboxgl.NavigationControl(),
-      "top-right"
-    );
+    instancia.addControl(new mapboxgl.NavigationControl(), "top-right");
 
     instancia.on("load", () => {
       // Fuente del recorrido GPS
@@ -310,13 +299,7 @@ function MapaRecorrido({
     };
 
     dibujar();
-  }, [
-    puntosPlaneados,
-    recorrido,
-    posicionActual,
-    seguir,
-    mostrarRecorrido,
-  ]);
+  }, [puntosPlaneados, recorrido, posicionActual, seguir, mostrarRecorrido]);
 
   return (
     <div className={styles.contenedorMapa}>
